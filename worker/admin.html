@@ -36,6 +36,7 @@ button.sm{padding:.2rem .65rem;min-height:1.95rem;font-size:.8rem}
 .k small{display:block;color:var(--mu);font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
 .k b{display:block;font-size:1.85rem;font-weight:800;line-height:1.25;letter-spacing:-.02em}
 .k.w b{color:var(--am)}.k.r b{color:var(--rd)}.k.sm b{font-size:1.05rem}
+.k small.up,.k small.dn{text-transform:none;font-size:.75rem}.k small.up{color:var(--gr)}.k small.dn{color:var(--rd)}
 h2{font-size:.78rem;margin:1.7rem 0 .6rem;color:var(--mu);font-weight:800;text-transform:uppercase;letter-spacing:.07em}
 main>div>h2:first-child{margin-top:.2rem}
 .box{background:var(--cd);border:1px solid var(--ln);border-radius:var(--r2);padding:.3rem .9rem;overflow-x:auto;box-shadow:var(--sh)}
@@ -151,6 +152,7 @@ async function show(quiet){const m=$('#m');if(!m)return;try{const f={ov:ov,ins:i
 const get=async p=>{const r=await api(p);if(r.s!=200)throw new Error('http');return r.j};
 async function act(a,o,msg){if(msg&&!confirm(msg))return;const r=await api('act',{a,...o});toast(r.j.r=='ok'?'Done':r.j.r=='nf'?'Not found (already gone)':'Failed',r.j.r!='ok'&&r.j.r!='nf');await show();return r.j.r=='ok'||r.j.r=='nf'}
 const kpi=(l,v,c)=>h('div',{class:'k '+(c||'')},h('small',null,l),h('b',null,v??0));
+const kpiT=(l,v,p,pc)=>h('div',{class:'k'},h('small',null,l),h('b',null,v??0),h('small',{class:pc==null?'':pc>0?'up':pc<0?'dn':''},pc==null?'no data for the week before':(pc>0?'\u25B2 +':pc<0?'\u25BC ':'= ')+pc+'% vs previous 7 d (was '+p+')'));
 const lineBadge=(l,c)=>h('span',{class:'ln',style:'background:'+(/^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#555')},l);
 const tbl=(heads,rows)=>h('div',{class:'box'},h('table',null,h('tr',null,heads.map(x=>h('th',null,x))),rows.length?rows:h('tr',null,h('td',{class:'mu'},'Nothing here'))));
 
@@ -165,7 +167,7 @@ async function ov(){const s=await get('stats');s.lines.forEach(l=>LC[l.line]=l.c
  return h('div',null,
   G('Right now',kpi('Live now (45 min)',s.live45),kpi('Stop alerts live',s.inc_live,s.inc_live?'r':''),kpi('Stop alerts 7 d',s.inc7)),
   G('Reports',kpi('Last 24 h',s.rep24),kpi('Last 7 d',s.rep7),kpi('Last 30 d',s.rep30),kpi('All time',s.repAll)),
-  G('People',kpi('Reporters 24 h',s.dev24),kpi('Reporters 7 d',s.dev7),kpi('Visitors today',s.vis_today),kpi('Visitors 7 d',s.vis7),kpi('New today',s.new_today),kpi('Installed app today',s.app_today)),
+  G('People',kpi('Reporters 24 h',s.dev24),kpi('Reporters 7 d',s.dev7),kpi('Visitors today',s.vis_today),kpi('Visitors 7 d',s.vis7),kpi('New today',s.new_today),kpi('Installed app today',s.app_today),...(s.avg?[kpiT('Avg visitors / day (last 7 d)',s.avg.vis_avg,s.avg.vis_prev,s.avg.vis_pct),kpiT('Avg reporters / day (last 7 d)',s.avg.rep_avg,s.avg.rep_prev,s.avg.rep_pct)]:[])),
   G('Quality and moderation',kpi('Confirms 24 h',s.conf24),kpi('Rejects 24 h',s.rej24,s.rej24>s.conf24?'w':''),kpi('Hidden by votes 7 d',s.hidden7,s.hidden7?'w':''),kpi('Auto-paused devices',s.blocked,s.blocked?'w':''),kpi('Banned',s.banned)),
   h('h2',null,'Last 14 days: reports (green) vs visitors (blue)'),h('div',{class:'box'},bars(s.daily,'rep','vis')),
   h('h2',null,'Reports by hour of day, Tunis time (last 14 days)'),h('div',{class:'box'},bars(s.hourly,'n')),

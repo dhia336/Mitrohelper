@@ -88,7 +88,7 @@ main{max-width:34rem;margin:auto;padding:0 1rem calc(6.5rem + env(safe-area-inse
 .al .vt button{flex:1;padding:0 .5rem;font-size:.92rem;white-space:nowrap}.al .vt b{padding:0 .4rem;border-radius:.3rem;background:var(--ln);font-weight:800}
 
 /* station track */
-.tk{display:grid;grid-template-rows:1fr}.tk>div{overflow:hidden}
+.tk{display:grid;grid-template-rows:1fr}.tk>div{overflow:visible}
 .sl{list-style:none;margin:.8rem 0 0;padding:0}.sl li{position:relative;padding:.5rem 0;padding-inline-start:2.1rem;font-size:1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .sl li::before{content:"";position:absolute;inset-inline-start:.5rem;top:0;bottom:0;width:5px;margin-inline-start:-2px;background:var(--c)}.sl li:first-child::before{top:50%}.sl li:last-child::before{bottom:50%}
 .dot{position:absolute;inset-inline-start:.5rem;top:50%;width:.9rem;height:.9rem;margin:-.45rem 0 0 -.45rem;border-radius:50%;background:var(--cd);border:3px solid var(--c)}[dir=rtl] .dot{margin:-.45rem -.45rem 0 0}
@@ -224,3 +224,16 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .lgd .aw{width:.95rem;height:.95rem;stroke-width:3.2;vertical-align:-.15em;margin-inline-end:.25rem;color:var(--ink)}.lgd .lr{margin-inline-start:auto;font-weight:600}
 .sl em.cur{box-shadow:0 0 0 2px var(--cd),0 0 0 4px var(--ink)}
 .sl em.tr{opacity:.55}
+/* v0.58: 'I'm waiting here' on station rows + highlighted Bus tab with a dot (until opened once) */
+.sl .wt{margin-inline-start:auto;flex:none;display:inline-flex;flex-direction:column;align-items:flex-end;gap:.25rem}
+.sl .wc{display:inline-flex;align-items:center;gap:.25rem;font-size:.85rem;font-weight:800;color:var(--ink)}.sl .wc .ic{width:1rem;height:1rem}
+.sl .wb{border:1.5px solid var(--mu);background:none;color:var(--mu);border-radius:.45rem;padding:.2rem .55rem;font-size:.78rem;font-weight:800;min-height:1.9rem}
+.sl .wb.me{background:var(--c);border-color:var(--c);color:var(--bt,#000)}.sl .wb.q{animation:bnd 1.6s infinite}
+.tabs button{position:relative}
+.tabs button.hl:not(.on){box-shadow:inset 0 0 0 1.5px var(--ye)}
+.tabs button.hl::after{content:"";position:absolute;top:.4rem;inset-inline-end:.55rem;width:.55rem;height:.55rem;border-radius:50%;background:#ff3b30;animation:bnd 1.6s infinite}
+@keyframes bnd{0%{box-shadow:0 0 0 0 #ff3b3099}70%{box-shadow:0 0 0 .45rem #ff3b3000}100%{box-shadow:0 0 0 0 #ff3b3000}}
+@media(prefers-reduced-motion:reduce){.tabs button.hl::after,.sl .wb.q{animation:none}}
+/* v0.60: station row = [name + chips] (wraps inside itself) + waiting button that never drops to its own line; dot pulse no longer clipped */
+.sl li{flex-wrap:nowrap}
+.sl .mn{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem}

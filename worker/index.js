@@ -20,7 +20,7 @@ export default{async fetch(req,env,ctx){
   if(req.method=='OPTIONS')return new Response(null,{headers:cors});
   if(req.method=='GET'&&p=='/api/data')return cached(req,300,async()=>{const[lines,stations]=await Promise.all([sb('lines?select=*&order=sort'),sb('stations?select=*&order=line_id,pos')]);return{lines,stations}});
   if(req.method=='GET'&&p=='/api/live')return cached(liveKey,20,async()=>{let r=await sb('rpc/live_all',{}); // one query (supabase/archive/migrate_v4.sql, included in schema.sql); fallback to 2 queries if the function is not installed yet
-   if(!r||!Array.isArray(r.s)){const[s,i]=await Promise.all([sb('live?select=*'),sb('live_incidents?select=*')]);if(!Array.isArray(s))throw 0;r={s,i}}r.t=Date.now();return r});
+   if(!r||!Array.isArray(r.s)){const[s,i]=await Promise.all([sb('live?select=*'),sb('live_incidents?select=*')]);if(!Array.isArray(s))throw 0;r={s,i}}const wc=await sb('rpc/waiting_counts',{});r.w=wc&&typeof wc=='object'&&!Array.isArray(wc)&&!wc.message&&!wc.code?wc:{};r.t=Date.now();return r}); // v0.58: r.w = {station_id: devices waiting}
   if(req.method=='GET'&&p=='/api/typ'){ // v0.34 typical headways, edge-cached 10 min
    return cached(new Request(u.origin+'/api/typ'),600,async()=>{const r=await sb('rpc/typical_gaps',{});if(!r||!Array.isArray(r.rows))throw 0;return r})}
   if(req.method=='GET'&&p=='/api/lb'){const per=['week','last','month'].includes(u.searchParams.get('p'))?u.searchParams.get('p'):'week'; // v0.29 public top 10 (no device ids), edge-cached 60s per period
@@ -38,7 +38,9 @@ export default{async fetch(req,env,ctx){
   else if((p=='/api/vote'||p=='/api/ivote')&&int(b.id)&&(b.v==1||b.v==-1)){fn=p=='/api/vote'?'vote':'vote_incident';args={...base,p_id:b.id,p_v:b.v}}
   else if((p=='/api/unpost'||p=='/api/unvote')&&int(b.id)&&(b.k=='s'||b.k=='i')){fn=p=='/api/unpost'?'remove_post':'remove_vote';args={...base,p_kind:b.k,p_id:b.id}} // v0.47: no CAPTCHA, rate limited in SQL
   else if(p=='/api/feedback'&&['idea','bug','other'].includes(b.kind)&&typeof b.msg=='string'&&b.msg.trim().length>=5&&b.msg.length<=1000){fn='send_feedback';args={...base,p_kind:b.kind,p_msg:b.msg,p_lang:['ar','fr','en'].includes(b.lang)?b.lang:'',p_ctx:typeof b.ctx=='string'&&/^[\w .:x-]{0,60}$/.test(b.ctx)?b.ctx:''};human=true} // v0.45
-  else return J({r:'bad'},400);
+  else if(p=='/api/wait'&&int(b.station)){fn='wait_set';args={...base,p_station:b.station}} // v0.58 'I'm waiting here' (no CAPTCHA; limits in SQL)
+   else if(p=='/api/unwait'){fn='wait_clear';args={...base}}
+   else return J({r:'bad'},400);
   // v0.55 adaptive CAPTCHA: a valid token = verified. No/invalid token = allowed only while unverified_ok() (SQL, supabase/migrate_v27.sql) says the
   // device/IP is under its small quota and there is no spam surge; otherwise 403 'bot' and the app solves the CAPTCHA and retries. Fails closed (db error = CAPTCHA needed).
   if(human&&env.TURNSTILE_SECRET){let ok=false,cc=['captcha-needed'];

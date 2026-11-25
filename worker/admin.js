@@ -110,7 +110,7 @@ export async function adminRoute(req, env, ctx, u, sb) {
   if (sub === 'logout' && req.method === 'POST') return R({ r: 'ok' }, 200, { 'set-cookie': `${cookieName(u)}=; Path=/; HttpOnly; SameSite=Strict${u.hostname === 'localhost' ? '' : '; Secure'}; Max-Age=0` });
   if (req.method === 'GET') {
     if (sub === 'ping') return ok({ r: 'ok' });
-    if (sub === 'stats') return ok(await sb('rpc/admin_stats', {}));
+    if (sub === 'stats') { const [st, av] = await Promise.all([sb('rpc/admin_stats', {}), sb('rpc/admin_avg_users', {})]); if (st && typeof st === 'object' && av && typeof av === 'object' && !av.message) st.avg = av; return ok(st); } // v0.58: avg users/day + weekly %
     if (sub === 'insights') { const d = +(u.searchParams.get('days') || 21); const bk = +(u.searchParams.get('bucket') || 15); return ok(await sb('rpc/admin_insights', { p_days: Number.isInteger(d) && d >= 7 && d <= 90 ? d : 21, p_bucket: [15, 30, 60].includes(bk) ? bk : 15 })); } // v0.56 share images
     if (sub === 'recent') { // v0.36 filters: every value is validated here AND bound as a function argument in SQL (no string building)
       const q = u.searchParams, g = k => (q.get(k) || '').trim(), n = (k, lo, hi) => { const v = g(k); return /^\d{1,10}$/.test(v) && +v >= lo && +v <= hi ? +v : null; };
