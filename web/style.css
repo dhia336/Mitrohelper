@@ -240,3 +240,19 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 /* station separators: thin line between rows, starts after the coloured track so the track stays continuous */
 .sl li+li::after{content:"";position:absolute;top:0;inset-inline-start:2.1rem;inset-inline-end:0;height:1px;background:var(--ln);background:color-mix(in srgb,var(--mu) 38%,transparent);pointer-events:none}
+
+/* v0.61 first-run tour (app.js tour()): demo screen, fake finger. The demo never receives taps. */
+.tu{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:.8rem;background:#000b;animation:tfi .3s}@keyframes tfi{from{opacity:0}}
+.tuc{width:100%;max-width:26rem;max-height:98dvh;overflow:auto;display:flex;flex-direction:column;gap:.65rem;padding:.9rem;border-radius:1.2rem;background:var(--cd);box-shadow:0 1rem 3rem #0008}
+.tuh{display:flex;align-items:center;font-size:1.1rem}.tuh button{border:0;background:none;color:var(--mu);font-weight:800;padding:.4rem .5rem}
+.tus{position:relative;height:23rem;overflow:hidden;padding:.7rem;border:1px solid var(--ln);border-radius:var(--r2);background:var(--bg)}
+.tus *{pointer-events:none}.tus .card{margin:0}.tus .top{margin-bottom:.7rem}
+.tuw{margin:0;min-height:5.6rem;font-size:.98rem;line-height:1.5;font-weight:600}
+.tdots{display:flex;gap:.3rem;justify-content:center}.tdots i{width:.45rem;height:.45rem;border-radius:1rem;background:var(--ln);transition:.3s}.tdots i.on{width:1.3rem;background:var(--gr)}
+.tuf{display:flex;gap:.6rem}.tuf .hx{flex:1;width:auto}.tuf .tb{border:1.5px solid var(--ln);background:none;border-radius:var(--r2);padding:.8rem 1rem;font-weight:800;color:var(--ink)}.tuf .tb:disabled{opacity:.35}
+.tubar{position:absolute;inset-inline:.7rem;bottom:.7rem;display:flex;gap:.5rem}
+.tdm{flex:1;margin-inline:.6rem;text-align:center;padding:.15rem .5rem;border-radius:1rem;background:var(--ye);color:#1a1400;font-size:.68rem;font-weight:800}
+.fng{position:absolute;z-index:5;width:2.6rem;height:2.6rem;margin:-1.3rem 0 0 -1.3rem;border-radius:50%;background:#ffffffd9;border:3px solid #14201a;box-shadow:0 .3rem .8rem #0007;transition:left 1s var(--ez),top 1s var(--ez),transform .15s}
+.fng.tp{transform:scale(.8)}.fng.tp::after{content:"";position:absolute;inset:-.9rem;border-radius:50%;border:3px solid var(--ye);animation:tring .35s forwards}@keyframes tring{from{transform:scale(.5);opacity:1}to{transform:scale(1.2);opacity:0}}
+.tt{transform:scale(.95);filter:brightness(.93)}
+.tus .vt button{display:inline-flex}.tus .vt button span{font-variant-numeric:tabular-nums}
