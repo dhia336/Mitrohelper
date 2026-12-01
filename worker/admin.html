@@ -72,12 +72,13 @@ details.box{padding:.7rem .9rem}details.box summary{cursor:pointer;color:var(--m
 .sk{height:5.5rem;border-radius:var(--r2);margin-bottom:.8rem;background:linear-gradient(90deg,var(--ln) 0,transparent 50%,var(--ln) 100%) 0 0/200% 100%;animation:sh 1.3s linear infinite;opacity:.6}
 @keyframes sh{to{background-position:-200% 0}}@keyframes fade{from{opacity:0}}@keyframes slide{from{transform:translateX(30px);opacity:0}}@keyframes up{from{transform:translateY(10px);opacity:0}}@keyframes slideup{from{transform:translateY(40px);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:860px){.brand small{display:none}nav.tabs button span{display:none}nav.tabs button{padding:.45rem .65rem}}
+@media(max-width:1360px){.brand small{display:none}nav.tabs button{padding:.45rem .6rem;gap:.35rem}}
+@media(max-width:1180px){nav.tabs button span{display:none}nav.tabs button{padding:.45rem .65rem}}
 @media(max-width:720px){
  header{padding:.5rem .8rem;gap:.5rem}.brand{margin-inline-end:auto}
  nav.tabs{position:fixed;inset:auto 0 0 0;z-index:40;margin:0;background:var(--cd);border-top:1px solid var(--ln);padding:.3rem .3rem calc(.3rem + env(safe-area-inset-bottom));justify-content:space-around;gap:0;box-shadow:0 -4px 18px #0002}
- nav.tabs button{flex:1;flex-direction:column;gap:.1rem;padding:.3rem .1rem;color:var(--mu);min-height:3.1rem;font-size:.68rem;border-radius:var(--r1)}
- nav.tabs button span{display:block}nav.tabs button:hover{background:transparent}
+ nav.tabs button{flex:1;min-width:0;flex-direction:column;gap:.1rem;padding:.3rem 0;color:var(--mu);min-height:3.1rem;font-size:.56rem;letter-spacing:-.02em;border-radius:var(--r1)}
+ nav.tabs button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}nav.tabs button:hover{background:transparent}
  nav.tabs button.on{background:transparent;color:var(--gr)}nav.tabs button.on .ic{stroke-width:2.6}
  nav.tabs .ic{width:1.4rem;height:1.4rem}
  main{padding:.8rem .8rem calc(5.8rem + env(safe-area-inset-bottom))}
@@ -110,7 +111,7 @@ details.box{padding:.7rem .9rem}details.box summary{cursor:pointer;color:var(--m
 const $=s=>document.querySelector(s),app=$('#app');
 const h=(t,a,...c)=>{const e=document.createElement(t);for(const k in a||{}){if(k=='class')e.className=a[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]===false||a[k]==null){}else e.setAttribute(k,a[k]===true?'':a[k])}for(const x of c.flat())if(x!=null&&x!==false)e.append(x.nodeType?x:document.createTextNode(String(x)));return e};
 const NS='http://www.w3.org/2000/svg',sv=(t,a,...c)=>{const e=document.createElementNS(NS,t);for(const k in a||{})e.setAttribute(k,a[k]);c.flat().forEach(x=>e.append(x));return e};
-const IC={ov:'M4 20V10M10 20V4M16 20v-7M22 20H2',mod:'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2',sus:'M12 3l10 18H2L12 3zM12 10v5M12 18h.01',ban:'M12 3a9 9 0 100 18 9 9 0 000-18zM5.6 5.6l12.8 12.8',log:'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3',ins:'M3 3v18h18M7 15l4-4 3 3 5-6',fb:'M5 5h14a1 1 0 011 1v9a1 1 0 01-1 1h-7.5L7 19.5V16H5a1 1 0 01-1-1V6a1 1 0 011-1zM8 9.5h8M8 12.5h5',rf:'M20 11a8 8 0 10-2.3 5.7M20 4v7h-7',out:'M10 4H5v16h5M15 8l5 4-5 4M20 12H9',sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',moon:'M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z',tram:'M7 3h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM5 11h14M9 7h.01M15 7h.01M8 21l1.5-4M16 21l-1.5-4'};
+const IC={ov:'M4 20V10M10 20V4M16 20v-7M22 20H2',mod:'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2',sus:'M12 3l10 18H2L12 3zM12 10v5M12 18h.01',tr:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM8.5 12l2.5 2.5 4.5-5',ban:'M12 3a9 9 0 100 18 9 9 0 000-18zM5.6 5.6l12.8 12.8',log:'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3',ins:'M3 3v18h18M7 15l4-4 3 3 5-6',fb:'M5 5h14a1 1 0 011 1v9a1 1 0 01-1 1h-7.5L7 19.5V16H5a1 1 0 01-1-1V6a1 1 0 011-1zM8 9.5h8M8 12.5h5',rf:'M20 11a8 8 0 10-2.3 5.7M20 4v7h-7',out:'M10 4H5v16h5M15 8l5 4-5 4M20 12H9',sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',moon:'M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z',tram:'M7 3h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM5 11h14M9 7h.01M15 7h.01M8 21l1.5-4M16 21l-1.5-4'};
 const ic=n=>sv('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round',class:'ic','aria-hidden':'true'},sv('path',{d:IC[n]}));
 const dark=()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 try{if(localStorage.mhTheme)document.documentElement.dataset.theme=localStorage.mhTheme}catch{}
@@ -124,7 +125,7 @@ async function api(path,body){const r=await fetch('/api/admin/'+path,{method:bod
 function toast(m,e){const t=h('div',{class:'toast'+(e?' e':'')},m);document.body.append(t);setTimeout(()=>t.remove(),2600)}
 const ago=d=>{if(!d)return'—';const m=Math.round((Date.now()-new Date(d))/6e4);return m<1?'now':m<60?m+' min':m<2880?Math.round(m/60)+' h':Math.round(m/1440)+' d'};
 const tm=d=>new Date(d).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-const sh=k=>k?k.slice(0,8)+'…':'';
+const sh=k=>k?k.slice(0,8)+'…':'',KEYRE=/^[A-Za-z0-9_-]{16,64}$/;
 const copy=k=>h('code',{title:k+' (click to copy)',onclick:()=>navigator.clipboard&&navigator.clipboard.writeText(k).then(()=>toast('Copied'))},sh(k));
 const LC={'1':'#ff4d5e','2':'#ffa31a','3':'#1fd1b0','4':'#3b82f6','5':'#a855f7','6':'#ec4899','TGM':'#84cc16'};let tab='ov',timer,idle=Date.now();
 ['click','keydown','touchstart'].forEach(e=>addEventListener(e,()=>idle=Date.now(),{passive:true}));
@@ -138,7 +139,7 @@ function loginView(msg){const pw=h('input',{type:'password',placeholder:'Passwor
 
 const setHH=()=>{const e=document.querySelector('header');if(e)document.documentElement.style.setProperty('--hh',e.offsetHeight+'px')};addEventListener('resize',setHH);
 async function start(){app.replaceChildren(shell());setHH();await show();get('feedback?show=new&limit=1').then(d=>setBadge(d.unread)).catch(()=>{});timer=setInterval(()=>{if(document.hidden)return;if(Date.now()-idle>25*6e4)return;if(tab=='ov')show(true)},6e4)}
-function shell(){const T=[['ov','Overview'],['ins','Insights'],['mod','Moderate'],['fb','Messages'],['sus','Suspects'],['ban','Banned'],['log','Log']];
+function shell(){const T=[['ov','Overview'],['ins','Insights'],['mod','Moderate'],['fb','Messages'],['sus','Suspects'],['tr','Trust'],['ban','Banned'],['log','Log']];
  const go=id=>{tab=id;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==id));const m=$('#m');if(m)m.replaceChildren(skel());scrollTo(0,0);show()};
  const th=h('button',{'aria-label':'Toggle theme',title:'Light / dark',onclick:()=>{setTheme(dark()?'light':'dark');th.replaceChildren(ic(dark()?'sun':'moon'))}},ic(dark()?'sun':'moon'));
  return h('div',null,h('header',null,brand(),
@@ -148,7 +149,7 @@ const fold=(bar,body,count)=>{const mob=matchMedia('(max-width:720px)').matches,
  bar.className='bar'+(mob?' cl':'');bar.append(tg,body);return n=>{tg.textContent='Filters'+(n?' · '+n+' active':'')}};
 const skel=()=>h('div',null,h('div',{class:'sk'}),h('div',{class:'sk'}),h('div',{class:'sk'}));
 
-async function show(quiet){const m=$('#m');if(!m)return;try{const f={ov:ov,ins:ins,mod:mod,fb:fbv,sus:sus,ban:ban,log:logv}[tab];const el=await f(),y=scrollY;m.replaceChildren(el);if(scrollY!==y)scrollTo(0,y)}catch(e){if(e.message!='auth'&&!quiet)toast('Error loading',1)}}
+async function show(quiet){const m=$('#m');if(!m)return;try{const f={ov:ov,ins:ins,mod:mod,fb:fbv,sus:sus,tr:trv,ban:ban,log:logv}[tab];const el=await f(),y=scrollY;m.replaceChildren(el);if(scrollY!==y)scrollTo(0,y)}catch(e){if(e.message!='auth'&&!quiet)toast('Error loading',1)}}
 const get=async p=>{const r=await api(p);if(r.s!=200)throw new Error('http');return r.j};
 async function act(a,o,msg){if(msg&&!confirm(msg))return;const r=await api('act',{a,...o});toast(r.j.r=='ok'?'Done':r.j.r=='nf'?'Not found (already gone)':'Failed',r.j.r!='ok'&&r.j.r!='nf');await show();return r.j.r=='ok'||r.j.r=='nf'}
 const kpi=(l,v,c)=>h('div',{class:'k '+(c||'')},h('small',null,l),h('b',null,v??0));
@@ -232,12 +233,16 @@ function drawer(k){
 function devView(d,close,dact){
  const head=h('div',{class:'row'},h('h2',{style:'margin:0;flex:1'},(d.kind=='network'?'Network ':'Device ')+sh(d.k)),h('button',{onclick:close,'aria-label':'Close'},'✕'));
  const full=h('p',{class:'mu',style:'word-break:break-all;margin:.2rem 0 .6rem'},d.k,' ',h('button',{class:'sm',onclick:()=>navigator.clipboard&&navigator.clipboard.writeText(d.k).then(()=>toast('Copied'))},'Copy'));
- const st=h('div',{class:'row'},d.banned&&h('span',{class:'fl r'},'banned'),d.paused&&h('span',{class:'fl a'},'paused (auto)'),d.reviewed_at&&h('span',{class:'fl'},'marked OK '+ago(d.reviewed_at)+' ago'));
+ const st=h('div',{class:'row'},d.banned&&h('span',{class:'fl r'},'banned'),d.paused&&h('span',{class:'fl a'},'paused (auto)'),d.reviewed_at&&h('span',{class:'fl'},'marked OK '+ago(d.reviewed_at)+' ago'),d.trust&&lvBadge({level:d.trust.level,override:d.trust.override}));
  const A=[d.banned?h('button',{class:'sm',onclick:()=>dact('unban','Unban?')},'Unban'):h('button',{class:'sm dg',onclick:()=>dact('ban',d.kind=='network'?'Ban a whole network? This can block many innocent riders.':'Ban this device?')},'Ban')];
  if(d.kind=='device')A.push(d.reviewed_at?h('button',{class:'sm',onclick:()=>dact('unok')},'Unmark OK'):h('button',{class:'sm',onclick:()=>dact('ok')},'Mark OK (hide from suspects)'),
   h('button',{class:'sm dg',onclick:()=>dact('purge_dev','Delete ALL sightings and stop alerts of this device from the last 7 days?')},'Purge 7 d'),
   h('button',{class:'sm dg',onclick:()=>dact('undo_votes','Remove this device\'s 👎 votes of the last 7 days and fix the counters on the sightings they hit?')},'Undo its 👎 (7 d)'),
   h('button',{class:'sm',onclick:()=>{F={line:'',dir:'',status:'',hours:'',station:'',dev:d.k.slice(0,12)};saveF();modBox=null;tab='mod';close();document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t=='mod'));show()}},'Show its sightings'));
+ if(d.kind=='device'&&d.trust){const t=d.trust; // v0.63 trust controls
+  if(t.level=='admin')A.push(h('button',{class:'sm dg',onclick:()=>dact('admin_unlink','Remove the admin level from this device?')},'Unlink admin'));
+  else{A.push(t.level=='trusted'?h('button',{class:'sm dg',onclick:()=>dact('trust_revoke','Revoke trust for this device? It stays normal even if its score qualifies.')},'Revoke trust'):h('button',{class:'sm',onclick:()=>dact('trust_grant','Make this device trusted?')},'Grant trust'));
+   if(t.override=='trusted'||t.override=='none')A.push(h('button',{class:'sm',onclick:()=>dact('trust_clear')},'Reset to automatic'))}}
  const out=[head,full,st,h('div',{class:'row'},A)];
  if(d.kind=='device'){
   out.push(h('div',{class:'grid'},kpi('First seen',tm(d.first_seen),'sm'),kpi('Reports 30 d',d.total30),kpi('Hidden by riders',d.hidden30,d.hidden30?'w':''),kpi('👍 received',d.ups),kpi('👎 received',d.downs,d.downs>d.ups?'w':''),kpi('👍 given 30 d',d.vote_up),kpi('👎 given 30 d',d.vote_down,d.vote_down>=8&&d.vote_down>=3*Math.max(1,d.vote_up)?'w':''),kpi('Networks 7 d',d.networks)),
@@ -282,6 +287,39 @@ function buildSus(){
   bar,legend,res,net);
  return{root,paint}}
 async function sus(){susData=await get('suspects?days='+SD);if(!susBox)susBox=buildSus();susBox.paint();return susBox.root}
+
+// ===== v0.63 Trust tab: automatic trust score (built like Suspects) + hand overrides + the admin's own device =====
+const TWHY={veteran:'first report 14+ days ago (4)',regular:'reports on 10+ different days (6)',active:'reports on 5+ different days (4)',confirmed:'5+ reports confirmed by other riders (4)','confirmed+':'15+ reports confirmed by other riders (6)',accurate:'10+ reports, none hidden, 👎 not above 👍 (3)'};
+const lvBadge=r=>r.level=='admin'?h('span',{class:'fl'},'👑 admin device'):r.level=='trusted'?h('span',{class:'fl'},'✅ trusted'+(r.override=='trusted'?' (granted)':' (auto)')):r.override=='none'?h('span',{class:'fl a'},'trust revoked'):h('span',{class:'mu'},'normal');
+let TF={lv:'all'};
+async function trv(){
+ const d=await get('trust'),me=(()=>{try{return localStorage.dev||''}catch{return ''}})();let mine=null;
+ if(KEYRE.test(me)){try{mine=await get('trust_info?k='+encodeURIComponent(me))}catch{}}
+ const isAdm=!!mine&&mine.level=='admin',res=h('div');
+ const panel=h('div',{class:'box',style:'padding:.8rem;margin-bottom:.8rem'},h('h2',{style:'margin:0 0 .3rem'},'Your admin device'),
+  !KEYRE.test(me)?h('p',{class:'mu'},'This browser has no rider-site device id yet. Open the rider site once in this browser, then come back here.')
+   :h('p',{class:'mu'},isAdm?'This browser is linked: your reports on the rider site have NO limits (no wait between reports, no CAPTCHA, never auto-paused).':'Link this browser so your own reports on the rider site have no limits (no wait between reports, no CAPTCHA, never auto-paused).'),
+  KEYRE.test(me)&&h('div',{class:'row'},isAdm?h('button',{class:'sm dg',onclick:()=>act('admin_unlink',{k:me,note:'trust tab'},'Remove the admin level from this browser?')},'Unlink this browser'):h('button',{onclick:()=>act('admin_link',{k:me,note:'trust tab'},'Give this browser unlimited posting on the rider site?')},'Link this browser as admin'),h('span',{class:'mu'},'device '+sh(me))));
+ const sel=h('select',{'aria-label':'Show',onchange:e=>{TF.lv=e.target.value;paint()}},[['all','All'],['admin','Admin device'],['trusted','Trusted'],['revoked','Revoked by you'],['close','Close to trusted']].map(([v,l])=>h('option',{value:v,selected:v===TF.lv},l)));
+ const keep=r=>TF.lv=='all'||(TF.lv=='admin'&&r.level=='admin')||(TF.lv=='trusted'&&r.level=='trusted')||(TF.lv=='revoked'&&r.override=='none')||(TF.lv=='close'&&r.level=='normal'&&r.override!='none'&&r.score>=6);
+ function paint(){const f=d.devices.filter(keep);
+  res.replaceChildren(h('p',{class:'mu'},f.length+' of '+d.devices.length+' devices'+(d.devices.length>=150?' (top 150)':'')),
+   tbl(['Level','Score','Why','Reports','Days','Confirmed','Hidden','Last',''],f.map(r=>h('tr',null,
+    h('td',null,lvBadge(r),r.banned&&h('span',{class:'fl r'},'banned'),r.paused&&h('span',{class:'fl a'},'paused'),!r.clean&&r.level!='admin'&&h('span',{class:'fl a',title:'hidden by riders, mostly downvoted, banned or paused: no automatic trust'},'not clean')),
+    h('td',{title:'trusted from '+d.need+' points'},h('strong',null,r.score+' / '+d.need)),
+    h('td',null,r.reasons.map(x=>h('span',{class:'tg on',title:TWHY[x]||x},x))),
+    h('td',null,r.total),h('td',null,r.days),h('td',null,r.confirmed),h('td',null,r.hidden),h('td',null,r.last_at?ago(r.last_at)+' ago':'—'),
+    h('td',null,devBtn(r.dev),' ',
+     r.level=='admin'?h('button',{class:'sm dg',onclick:()=>act('admin_unlink',{k:r.dev,note:'trust tab'},'Remove the admin level?')},'Unlink')
+     :[r.level=='trusted'?h('button',{class:'sm dg',onclick:()=>act('trust_revoke',{k:r.dev,note:'trust tab'},'Revoke trust? It stays normal even if its score qualifies.')},'Revoke'):h('button',{class:'sm',onclick:()=>act('trust_grant',{k:r.dev,note:'trust tab'},'Make this device trusted?')},'Grant'),
+       (r.override=='trusted'||r.override=='none')&&h('button',{class:'sm',onclick:()=>act('trust_clear',{k:r.dev,note:'trust tab'})},'Reset')])))))}
+ paint();
+ const legend=h('details',{class:'box'},h('summary',null,'How trust works'),h('ul',null,
+  h('li',null,'Automatic: points from the last 30 days: '+Object.keys(TWHY).map(k=>k+' = '+TWHY[k]).join(' · ')+'. Trusted from '+d.need+' points AND clean (nothing hidden by riders in 30 days, not mostly downvoted, not banned or paused).'),
+  h('li',null,'Trusted devices: up to 3 reports in a row (3 per 2 min, 6 per 10 min) at any station, up to 3 stop alerts per 10 min, and no CAPTCHA. Bans, auto-pause, the same-train merge and the one-vote-per-sighting rule still apply.'),
+  h('li',null,'Grant = trusted even with a low score. Revoke = stays normal even if the score qualifies. Reset = back to automatic. A device that riders start hiding loses automatic trust by itself.'),
+  h('li',null,'Admin device = unlimited posting on the rider site (see the box above).')));
+ return h('div',null,h('p',{class:'mu'},'Riders earn trust by being reliable, the way Suspects finds unreliable ones. You decide in the end.'),panel,h('div',{class:'row'},sel),legend,res)}
 
 // v0.48 Messages tab: riders' feedback (text is inserted with textContent via h(), never as HTML)
 let fbShow='new';

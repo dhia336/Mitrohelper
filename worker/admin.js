@@ -13,7 +13,7 @@ const same = (a, b) => { // constant-time compare of two equal-purpose byte arra
 const hmac = async (secret, data, hash = 'SHA-256') => new Uint8Array(await crypto.subtle.sign('HMAC',
   await crypto.subtle.importKey('raw', typeof secret === 'string' ? enc.encode(secret) : secret, { name: 'HMAC', hash }, false, ['sign']), enc.encode(data)));
 
-const SESSION_IDLE = 30 * 60, SESSION_MAX = 8 * 3600; // seconds: 30 min idle, 8 h absolute
+const SESSION_IDLE = 7 * 24 * 3600, SESSION_MAX = 30 * 24 * 3600; // seconds: 7 days idle (sliding), 30 days absolute (v0.63; was 30 min / 8 h)
 const KEY = /^[A-Za-z0-9_-]{16,64}$/;
 
 // ---- password: "pbkdf2$100000$<salt>$<hash>" (Workers cap PBKDF2 at 100000 iterations) ----
@@ -103,7 +103,7 @@ export async function adminRoute(req, env, ctx, u, sb) {
 
   const s = await session(env, req, u);
   if (!s) return R({ r: 'auth' }, 401);
-  const renew = { 'set-cookie': await mint(env, u, ua, s.iat) }; // sliding 30 min, hard stop 8 h after login
+  const renew = { 'set-cookie': await mint(env, u, ua, s.iat) }; // sliding 7 days, hard stop 30 days after login
   const ok = b => R(b, 200, renew);
   const ik = await ipKey(req);
 
@@ -128,7 +128,9 @@ export async function adminRoute(req, env, ctx, u, sb) {
     if (sub === 'feedback') { const q = u.searchParams, sh = q.get('show'), l = +(q.get('limit') || 100); return ok(await sb('rpc/admin_feedback', { p_show: ['new', 'read', 'all'].includes(sh) ? sh : 'new', p_limit: Number.isInteger(l) && l >= 1 && l <= 200 ? l : 100 })); } // v0.48 riders' messages
     if (sub === 'incidents') return ok(await sb('rpc/admin_incidents', {}));
     if (sub === 'suspects') { const d = +(u.searchParams.get('days') || 7); return ok(await sb('rpc/admin_suspects', { p_days: Number.isInteger(d) && d >= 1 && d <= 30 ? d : 7 })); }
-    if (sub === 'device') { const k = u.searchParams.get('k') || ''; if (!KEY.test(k)) return R({ r: 'bad' }, 400); return ok(await sb('rpc/admin_device', { p_k: k })); }
+    if (sub === 'device') { const k = u.searchParams.get('k') || ''; if (!KEY.test(k)) return R({ r: 'bad' }, 400); const [d, t] = await Promise.all([sb('rpc/admin_device', { p_k: k }), sb('rpc/trust_info', { p_dev: k })]); if (d && typeof d === 'object' && d.kind === 'device' && t && typeof t === 'object' && !t.message) d.trust = t; return ok(d); } // v0.63: + trust level of the device
+    if (sub === 'trust') return ok(await sb('rpc/admin_trust_list', {})); // v0.63 trust tab
+    if (sub === 'trust_info') { const k = u.searchParams.get('k') || ''; if (!KEY.test(k)) return R({ r: 'bad' }, 400); return ok(await sb('rpc/trust_info', { p_dev: k })); } // v0.63: level of one device (the admin's own browser)
     if (sub === 'banned') return ok(await sb('rpc/admin_banned', {}));
     if (sub === 'log') return ok(await sb('rpc/admin_log_list', { p_limit: 80 }));
   }
@@ -142,7 +144,7 @@ export async function adminRoute(req, env, ctx, u, sb) {
   }
   if (sub === 'act' && req.method === 'POST') {
     const b = await req.json().catch(() => ({}));
-    if (!['del_sighting', 'del_incident', 'ban', 'unban', 'purge_dev', 'ok', 'unok', 'undo_votes'].includes(b.a)) return R({ r: 'bad' }, 400);
+    if (!['del_sighting', 'del_incident', 'ban', 'unban', 'purge_dev', 'ok', 'unok', 'undo_votes', 'trust_grant', 'trust_revoke', 'trust_clear', 'admin_link', 'admin_unlink'].includes(b.a)) return R({ r: 'bad' }, 400);
     const id = Number.isInteger(b.id) && b.id > 0 ? b.id : null, k = typeof b.k === 'string' && KEY.test(b.k) ? b.k : null;
     if ((b.a.startsWith('del_') && !id) || (!b.a.startsWith('del_') && !k)) return R({ r: 'bad' }, 400);
     const r = await sb('rpc/admin_act', { p_act: b.a, p_id: id, p_k: k, p_note: typeof b.note === 'string' ? b.note.slice(0, 200) : null, p_ip: ik });
