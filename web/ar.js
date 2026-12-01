@@ -13,12 +13,12 @@ window.AR={
   ago:m=>m<1?'توّا':'قبل '+m+' د', // "just now" / "X min ago"
   none:'ما فماش تبليغ', // No report yet
   n45:'تبليغات في آخر 45 دقيقة', // reports (last 45 min)
-  l1:'أنهي خط؟', // Which line?
-  l2:'في أنهي محطة؟', // Which station?
+  l1:'أناهو خط ؟', // Which line?
+  l2:'في أناهي محطة؟', // Which station?
   l2s:'وين واقف؟', // Where is it stopped?
-  l3:'لأنهي اتجاه يمشي؟', // Which direction?
-  l3s:'أنهي اتجاه واقف؟', // Which direction is stopped?
-  ok:'يعيشك! الكل يشوف تبليغك', // Thanks! Everyone can see it
+  l3:'لأنا اتجاه يمشي؟', // Which direction?
+  l3s:'أنا اتجاه واقف؟', // Which direction is stopped?
+  ok:'يعيشك! ', // Thanks! Everyone can see it
   slow:'استنّى شوية قبل تبليغ جديد', // Please wait a bit
   err:'صار مشكل، عاود جرّب', // Problem, try again
   chk:'لحظة، نتأكّدو…', // Checking…
@@ -30,7 +30,7 @@ window.AR={
   wtq:'مازلت تستنّى؟ اضغط', // Still waiting? Tap
   wtc:'{n} يستنّاو', // {n} waiting
   wtd:'تمّ ✓', // Counted for 15 min
-  wtx:'تمسّح', // Removed
+  wtx:'تفسخ', // Removed
 
   // ===== NEXT TRAIN estimate =====
   tyn:'المترو الجاي في {s}: بعد {a}–{b} د تقريبا', // Next at {s}: in about {a}–{b} min
@@ -61,17 +61,17 @@ window.AR={
 
   // ===== YOUR OWN SIGHTING: label and removal =====
   you:'تبليغتك', // Your report
-  rm:'امسح', // Remove
+  rm:'فسخ', // Remove
   rmq:'متأكد؟', // Sure?
-  rmd:'تمسّح', // Removed
-  rml:'ما تنجّمش تمسحو: ناس شافوه غالط', // Can’t remove: others marked it wrong
-  rmg:'تمسّح قبل', // Already gone
-  vrm:'تمسّح صوتك', // Vote removed
+  rmd:'تفسخ', // Removed
+  rml:'ما تنجّمش تفسخو: ناس شافوه غالط', // Can’t remove: others marked it wrong
+  rmg:'تفسخ قبل', // Already gone
+  vrm:'تفسخ صوتك', // Vote removed
 
   // ===== LEADERBOARD =====
   lbt:'أحسن المبلّغين', // Top riders
   lw:'الأسبوع هذا', // This week
-  ll:'الأسبوع الفايت', // Last week
+  ll:'الأسبوع الي فات', // Last week
   lm:'30 يوم', // 30 days
   lrp:'تبليغات', // reports
   lpts:'نقطة', // pts
@@ -82,7 +82,7 @@ window.AR={
   lem:'ما فماش ترتيب توّا. كون إنت الأوّل!', // No ranking in this period yet. Be the first!
   lof:'ما فماش إنترنت: نورّيو آخر معلومات محفوظة', // Offline: showing saved data
   lru:'نقطة على كل تبليغ + نقطة على كل {y} (على الأكثر 3 لكل تبليغ). يتحسب تبليغ واحد برك لكل محطة كل 15 دقيقة، و8 في النهار. التبليغات اللي الركّاب يرفضوها ما تتحسبش. الأسامي تتعمل وحدها.', // 1 point per report + 1 per {y} (max 3 per report). One report per stat…
-  lsm:'كيما المرة الفايتة', // Same as last time
+  lsm:'كيما المرة الي فاتة', // Same as last time
 
   // ===== THANKS, SHARE, BLOCKED, LAST UPDATE =====
   mc:'{n} من الركّاب أكّدو تبليغاتك. يعيشك على التعاون!', // {n} riders confirmed your reports. Thanks!
@@ -119,7 +119,7 @@ window.AR={
     ['clock','التبليغ يبقى طازج 45 دقيقة، وبعدها يولي باهت: معناها آخر معلومة معروفة موش الحالة توّا.'],
     ['barrier','«المترو واقف» تبقى 15 دقيقة، وكل تأكيد يطوّلها. تختار الاتجاه اللي واقف (ولا الزوز). وتتنحّى كان شافو مترو يمشي في نفس المحطة وفي نفس الاتجاه، ولا كان الركّاب قالو «رجع يخدم».'],
     ['check','تنجم تأكّد ولا ترفض أي تبليغ بـ {y} / {n}. التبليغات الغالطة تتخبّى. وكان بلّغو في نفس المحطة ونفس الاتجاه في دقايق قليلة، التبليغ الثاني يتحسب تأكيد للأول، والمترو الواقف يبقى تبليغ واحد برك.'],
-    ['trash','تبليغتك تتعلّم بـ «تبليغتك» وتنجم تمسحها (اضغط «امسح» زوز مرّات). كان ناس شافوها غالطة ما تنجّمش تمسحها.'],
+    ['trash','تبليغتك تتعلّم بـ «تبليغتك» وتنجم تفسخها (اضغط «فسخ» زوز مرّات). كان ناس شافوها غالطة ما تنجّمش تفسخها.'],
     ['tram','في «وسائل نقل أخرى» تلقى الحافلة 4C (توّا من باب سعدون لين خير الدين برك)، وتخدم بنفس الطريقة.'],
     ['bulb','كان ما تلقى حتى تبليغ، ما معناهاش المترو واقف. ممكن برك حتى واحد ما بلّغ.'],
   ],
