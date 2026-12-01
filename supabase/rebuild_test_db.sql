@@ -1620,3 +1620,24 @@ end $$;
 revoke all on function waiting_on_sighting() from public, anon, authenticated;
 drop trigger if exists sightings_clear_waiting on sightings;
 create trigger sightings_clear_waiting after insert on sightings for each row execute function waiting_on_sighting();
+
+
+-- v32 (adaptive lifetime): live view sends 90 minutes instead of 45
+create or replace view live as
+with cand as (
+  select s.id, st.line_id, s.station_id, s.dir, s.seen_at, s.up, s.down
+  from sightings s join stations st on st.id=s.station_id
+  where s.seen_at > now()-interval '30 days' and s.down-s.up<2
+    and not exists(select 1 from sightings n where n.station_id=s.station_id and n.dir=s.dir
+                   and n.seen_at>s.seen_at and n.seen_at<=s.seen_at+make_interval(mins => 4+2*least(s.up,4)) and n.down-n.up<2)
+), r as (
+  select c.*,
+    row_number() over (partition by line_id, dir order by seen_at desc, id desc) as rn,
+    row_number() over (partition by station_id, dir order by seen_at desc, id desc) as rs
+  from cand c
+), f as (
+  select r.*, row_number() over (partition by line_id, dir order by seen_at desc, id desc) as rr from r where rs=1
+)
+select id, line_id, station_id, dir, seen_at, up, down from r where seen_at > now()-interval '90 minutes' and rn<=5
+union
+select id, line_id, station_id, dir, seen_at, up, down from f where rr<=3;

@@ -31,7 +31,8 @@ supabase/archive/                migrate_v2 .. v13 and prod_catchup: already ins
 supabase/migrate_v24.sql         buses: lines.kind + line 4C (also in rebuild_test_db.sql)
 supabase/migrate_v30.sql         table waiting + wait_set/wait_clear/waiting_counts (I'm waiting here) and admin_avg_users() (weekly avg users + %); also in rebuild_test_db.sql
 supabase/migrate_v31.sql         trigger on sightings: a sighting at the station where the same device is "waiting" removes that wait; also in rebuild_test_db.sql
-supabase/migrate_v25.sql         same-train window grows with confirmations (report merge 3..11 min, live view 4..12 min)
+supabase/migrate_v25.sql         same-train window grows with confirmations (report merge 3..11 min, live view 4..12 min)
+supabase/migrate_v32.sql         adaptive sighting lifetime: live view sends 90 min instead of 45 (the app picks 15..90 min itself, adapt() in app.js); also in rebuild_test_db.sql
 supabase/test_seed.sql           STAGING ONLY sample data (empties sightings and incidents): NEVER run on production
 supabase/rebuild_test_db.sql      TEST DB ONLY: schema + v18..v31 + test_seed in one file. Recover a wiped/broken test DB: run the "reset public schema" block from PROGRESS 84, then this file. Re-append every new migration to it.
 supabase/admin_queries.sql       read-only abuse-review and retention queries (the admin Suspects tab covers the abuse ones)
