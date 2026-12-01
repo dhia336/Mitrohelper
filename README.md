@@ -11,7 +11,8 @@ worker/index.js                  the ONE Worker: serves web/ (ASSETS) + /api/*; 
 worker/admin.js                  admin backend: login (password + TOTP), session cookie, /api/admin/* routes and input validation
 worker/admin.html                admin page (one file: CSS + JS, light/dark, phone layout)
 web/index.html                   page shell, header, SVG icon sprite
-web/app.js                       all rider-site logic: i18n dictionary T (ar/fr/en), render, report/vote sheet, leaderboard, What's new, Metro/Others tabs (setTab) and the static Others page (B4 bus data, othHTML)
+web/ar.js                        ALL Arabic texts, one entry per line, grouped, English meaning beside each (edit here; loaded before app.js)
+web/app.js                       all rider-site logic: i18n dictionary T (fr/en; ar comes from ar.js), render, report/vote sheet, leaderboard, What's new, Metro/Others tabs (setTab) and the static Others page (B4 bus data, othHTML)
 web/style.css                    all rider-site styles (design tokens, light/dark)
 web/fx.js                        theme toggle + tap animations (ripple, vote bursts, confetti)
 web/config.js                    API base and Turnstile site key (localhost/staging use Cloudflare's dummy key)

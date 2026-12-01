@@ -237,3 +237,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 /* v0.60: station row = [name + chips] (wraps inside itself) + waiting button that never drops to its own line; dot pulse no longer clipped */
 .sl li{flex-wrap:nowrap}
 .sl .mn{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem}
+
+/* station separators: thin line between rows, starts after the coloured track so the track stays continuous */
+.sl li+li::after{content:"";position:absolute;top:0;inset-inline-start:2.1rem;inset-inline-end:0;height:1px;background:var(--ln);background:color-mix(in srgb,var(--mu) 38%,transparent);pointer-events:none}
