@@ -159,4 +159,16 @@ window.AR={
   // ===== INSTALL APP =====
   inst:'ثبّت التطبيق', // Install app
   ios:'آيفون: مشاركة ثم «إضافة إلى الشاشة الرئيسية»', // iPhone: Share, then “Add to Home Screen”
+  // ===== TRAVEL TIMES (v0.64) =====
+  ttt:'وقت الرحلة', // Travel times
+  tth:'معدّل الدقائق بين محطّة وأخرى، محسوب من تبليغات الناس. اضغط على محطّة الانطلاق ثمّ على محطّة الوصول.', // Average minutes between stations from riders’ reports. Tap start, then end
+  tto:'توّا اضغط على محطّة الوصول.', // Now tap your end station
+  ttn:'مازالت ما فماش بيانات كافية لهذا الخطّ.', // Not enough data for this line yet
+  ttg:'بيانات ناقصة في {k} مقطع.', // Missing data on {k} segment(s)
+  tte:'من أوّل محطّة لآخر محطّة', // End to end
+  ttc:'مسح', // Clear
+  tts:'انطلاق', // Start
+  ttd:'وصول', // End
+  ttp:'محطّات', // stops
+  ttf:'تقدير مبني على تبليغات الناس، موش جدول رسمي.', // Crowd-based estimate, not an official timetable
 };

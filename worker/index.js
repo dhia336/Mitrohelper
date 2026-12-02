@@ -21,6 +21,8 @@ export default{async fetch(req,env,ctx){
   if(req.method=='GET'&&p=='/api/data')return cached(req,300,async()=>{const[lines,stations]=await Promise.all([sb('lines?select=*&order=sort'),sb('stations?select=*&order=line_id,pos')]);return{lines,stations}});
   if(req.method=='GET'&&p=='/api/live')return cached(liveKey,20,async()=>{let r=await sb('rpc/live_all',{}); // one query (supabase/archive/migrate_v4.sql, included in schema.sql); fallback to 2 queries if the function is not installed yet
    if(!r||!Array.isArray(r.s)){const[s,i]=await Promise.all([sb('live?select=*'),sb('live_incidents?select=*')]);if(!Array.isArray(s))throw 0;r={s,i}}const wc=await sb('rpc/waiting_counts',{});r.w=wc&&typeof wc=='object'&&!Array.isArray(wc)&&!wc.message&&!wc.code?wc:{};r.t=Date.now();return r}); // v0.58: r.w = {station_id: devices waiting}
+  if(req.method=='GET'&&p=='/api/hops'){ // v0.64 average travel time between neighbouring stations (crowd data), edge-cached 30 min
+   return cached(new Request(u.origin+'/api/hops'),1800,async()=>{const r=await sb('rpc/hop_times',{});if(!r||!Array.isArray(r.rows))throw 0;return r})}
   if(req.method=='GET'&&p=='/api/typ'){ // v0.34 typical headways, edge-cached 10 min
    return cached(new Request(u.origin+'/api/typ'),600,async()=>{const r=await sb('rpc/typical_gaps',{});if(!r||!Array.isArray(r.rows))throw 0;return r})}
   if(req.method=='GET'&&p=='/api/lb'){const per=['week','last','month'].includes(u.searchParams.get('p'))?u.searchParams.get('p'):'week'; // v0.29 public top 10 (no device ids), edge-cached 60s per period

@@ -256,3 +256,21 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .fng.tp{transform:scale(.8)}.fng.tp::after{content:"";position:absolute;inset:-.9rem;border-radius:50%;border:3px solid var(--ye);animation:tring .35s forwards}@keyframes tring{from{transform:scale(.5);opacity:1}to{transform:scale(1.2);opacity:0}}
 .tt{transform:scale(.95);filter:brightness(.93)}
 .tus .vt button{display:inline-flex}.tus .vt button span{font-variant-numeric:tabular-nums}
+
+/* v0.64 travel times: button in the line header + the sheet */
+.ttb{margin-inline-start:auto;flex:none;display:inline-flex;align-items:center;gap:.35rem;min-height:2.2rem;padding:.3rem .75rem;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font-weight:800;font-size:.8rem}.ttb .ic{width:1rem;height:1rem}
+.tt .top h2 .bd{display:inline-grid;place-items:center;min-width:2rem;height:2rem;padding:0 .4rem;border-radius:.5rem;background:var(--c);color:var(--ct);font-weight:800}
+.tt p.sm{margin:.2rem 0 .8rem}
+.ttr{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin:0 0 .8rem;padding:.8rem 1rem;border-radius:var(--r2);background:color-mix(in srgb,var(--c) 14%,var(--cd));border:1px solid color-mix(in srgb,var(--c) 45%,var(--ln))}
+.ttr strong{font-size:1.5rem;letter-spacing:-.01em}.ttr span{color:var(--mu);font-weight:700}.ttr.no strong{font-size:1rem}
+.tt .tc{margin:0 0 .6rem;padding:.35rem .9rem;border-radius:999px;border:1.5px solid var(--ln);background:var(--cd);color:var(--ink);font-weight:800}
+.tt ol{list-style:none;margin:0 0 .8rem;padding:.3rem 0;border:1px solid var(--ln);border-radius:var(--r2);background:var(--cd)}
+.tt li.sn button{width:100%;display:flex;align-items:center;gap:.7rem;padding:.55rem .9rem;border:0;background:none;color:var(--ink);text-align:start;font-weight:700;min-height:2.6rem}
+.tt li.sn .dot{width:.85rem;height:.85rem;border-radius:50%;border:3px solid var(--c);background:var(--cd);flex:none;position:relative;z-index:1}
+.tt li.sn .nm{flex:1}
+.tt li.sn em{font-style:normal;font-size:.72rem;font-weight:800;color:var(--ct);background:var(--c);border-radius:999px;padding:.05rem .5rem}.tt li.sn em:empty{display:none}
+.tt li.sn strong{min-width:2.8rem;text-align:end;font-variant-numeric:tabular-nums;color:var(--mu)}
+.tt li.sn.st .dot,.tt li.sn.en .dot{background:var(--c)}.tt li.sn.mid .dot{background:color-mix(in srgb,var(--c) 45%,var(--cd))}
+.tt li.sn.st button,.tt li.sn.en button{background:color-mix(in srgb,var(--c) 10%,var(--cd))}
+.tt li.gp{position:relative;padding:.1rem .9rem;padding-inline-start:2.5rem;min-height:1.5rem;font-size:.75rem;color:var(--mu);font-weight:700;font-variant-numeric:tabular-nums}
+.tt li.gp::before{content:"";position:absolute;inset-block:-.6rem;inset-inline-start:calc(1.325rem - 2px);width:4px;background:var(--c)}
