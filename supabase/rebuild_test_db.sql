@@ -1874,6 +1874,12 @@ revoke all on function is_blocked(text), unverified_ok(text,text), report(int,te
 grant execute on function is_blocked(text), unverified_ok(text,text), report(int,text,text,text), report_incident(int,text,text,text) to service_role;
 
 -- ===== migrate_v34.sql =====
+-- v34 fix (0.64b): production never had migrate_v13, so `line_regimes` did not exist and hop_times() failed with 42P01. The table is now created here (idempotent).
+-- If production also lacks typical_gaps() (the rest of v13), run archive/migrate_v13.sql too (safe to re-run), see the check query in PROGRESS 94.
+create table if not exists line_regimes(line_id text primary key, since date not null);
+alter table line_regimes enable row level security;
+insert into line_regimes values('4','2026-11-04') on conflict do nothing;   -- owner: update this date when a line's service changes
+
 -- v0.64: (1) hop_times(): average travel time of a train between two NEIGHBOURING stations, for the rider app's "Travel times" sheet.
 --        (2) admin_installs(): how many devices run the installed app (PWA).  Run once in the Supabase SQL editor; safe to re-run. Needs v13 (line_regimes), v11 (visits).
 -- HOW A HOP TIME IS MEASURED (crowd data, no timetable): a sighting A at station X and the next sighting B at the neighbouring station Y in the SAME direction,
