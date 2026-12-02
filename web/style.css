@@ -274,3 +274,15 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .tt li.sn.st button,.tt li.sn.en button{background:color-mix(in srgb,var(--c) 10%,var(--cd))}
 .tt li.gp{position:relative;padding:.1rem .9rem;padding-inline-start:2.5rem;min-height:1.5rem;font-size:.75rem;color:var(--mu);font-weight:700;font-variant-numeric:tabular-nums}
 .tt li.gp::before{content:"";position:absolute;inset-block:-.6rem;inset-inline-start:calc(1.325rem - 2px);width:4px;background:var(--c)}
+/* v0.65 opened-days streak chip (header), shown only when the streak is 2+. Class is .stk because .sk is the loading skeleton (it added a margin-bottom and lifted the chip 6px) */
+.stk{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:.22rem;height:2rem;margin:0;padding:0 .55rem;border-radius:var(--r1);border:1.5px solid #fff6;background:none;color:#fff;font-weight:800;font-size:.85rem;line-height:1}
+.stk[hidden]{display:none}.stk svg{width:1.1rem;height:1.1rem;overflow:visible;stroke:none}.stk b{font-variant-numeric:tabular-nums;line-height:1}.stk:active{transform:scale(.95)}
+.stk .f1,.stk .f2{transform-box:fill-box;transform-origin:50% 100%}
+.stk .f1{fill:#ff9d1a;animation:fl1 1.5s ease-in-out infinite}.stk .f2{fill:#fff1a8;animation:fl2 .9s ease-in-out infinite}
+.stk svg{filter:drop-shadow(0 0 2.5px #ffb30099);animation:flg 1.5s ease-in-out infinite}
+@keyframes fl1{0%,100%{transform:scale(1,1) skewX(0)}20%{transform:scale(.94,1.1) skewX(-4deg)}45%{transform:scale(1.05,.94) skewX(3deg)}70%{transform:scale(.97,1.08) skewX(-2deg)}}
+@keyframes fl2{0%,100%{transform:scale(1,1)}30%{transform:scale(.88,1.18)}60%{transform:scale(1.1,.9)}}
+@keyframes flg{0%,100%{filter:drop-shadow(0 0 2px #ffb30088)}50%{filter:drop-shadow(0 0 4px #ffb300cc)}}
+.stk.pop{animation:skp 1.2s var(--ez) 2}@keyframes skp{40%{transform:scale(1.25)}}
+@media(max-width:400px){.stk{padding:0 .4rem}}@media(max-width:350px){.stk{height:1.8rem;padding:0 .32rem;font-size:.78rem}.stk svg{width:1rem;height:1rem}}
+@media(prefers-reduced-motion:reduce){.stk .f1,.stk .f2,.stk svg,.stk.pop{animation:none}}

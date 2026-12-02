@@ -31,7 +31,7 @@ export default{async fetch(req,env,ctx){
   if(req.method!='POST')return J({r:'bad'},404);
   if(!al.includes('*')&&o&&!al.includes(o))return J({r:'bad'},403);
   const b=await req.json().catch(()=>null);if(!b||!devOk(b.dev))return J({r:'bad'},400);
-  if(p=='/api/hit'){const src=typeof b.src=='string'&&/^[a-z0-9_-]{0,20}$/i.test(b.src)?b.src:'';const r=await sb('rpc/hit',{p_dev:b.dev,p_src:src,p_sa:b.sa===true});return typeof r=='string'?J({r}):J({r:'db'},500)} // v0.28: anonymous once-a-day visit (no IP stored)
+  if(p=='/api/hit'){const src=typeof b.src=='string'&&/^[a-z0-9_-]{0,20}$/i.test(b.src)?b.src:'';const a={p_dev:b.dev,p_src:src,p_sa:b.sa===true};const q=await sb('rpc/hit_streak',a);if(q&&typeof q=='object'&&typeof q.r=='string')return J(q.st?{r:q.r,st:{c:+q.st.c||0,b:+q.st.b||0}}:{r:q.r}); /* v0.65: visit + streak in one call; if migrate_v35 is not run yet, fall back to plain hit() */ const r=await sb('rpc/hit',a);return typeof r=='string'?J({r}):J({r:'db'},500)} // v0.28: anonymous once-a-day visit (no IP stored)
   if(p=='/api/mine'){const r=await sb('rpc/my_posts',{p_dev:b.dev});return r&&typeof r=='object'?J({r}):J({r:'db'},500)} // v0.47: ids of what this device posted/voted (private to the device id)
   if(p=='/api/me'){const r=await sb('rpc/my_stats',{p_dev:b.dev});return r&&typeof r=='object'?J({r}):J({r:'db'},500)} // v0.28: {reports,confirms} of this device, last 30 days
   const ip=req.headers.get('CF-Connecting-IP')||'?',base={p_dev:b.dev,p_ip:ip};let fn,args,human=false;

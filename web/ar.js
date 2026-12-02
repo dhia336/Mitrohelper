@@ -171,4 +171,8 @@ window.AR={
   ttd:'وصول', // End
   ttp:'محطّات', // stops
   ttf:'تقدير مبني على تبليغات الناس، موش جدول رسمي.', // Crowd-based estimate, not an official timetable
+  skn:'أيّام ورا بعضها: {n}', // {n} days in a row (number after the noun on purpose: no plural agreement)
+  skb:'أحسن سلسلة: {n}', // Best: {n}
+  skr:'هذا أحسن رقم عندك', // Your personal best
+  skm:'يعيّشك! أيّام ورا بعضها: {n}. كمّل هكّا', // Nice! {n} days in a row. Keep it up
 };
