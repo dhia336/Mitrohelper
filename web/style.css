@@ -287,3 +287,4 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @keyframes flg{0%,100%{filter:drop-shadow(0 0 2px #ffb30088)}50%{filter:drop-shadow(0 0 4px #ffb300cc)}}
 .stk.pop{animation:skp 1.2s var(--ez) 2}@keyframes skp{40%{transform:scale(1.25)}}
 @media(prefers-reduced-motion:reduce){.stk .f1,.stk .f2,.stk svg,.stk.pop{animation:none}}
+.ivl{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:.6rem 0 0;font-size:.9rem}.ivl .ic{width:1.05rem;height:1.05rem}.ivl small{flex-basis:100%;color:var(--mu);font-size:.78rem;line-height:1.35}

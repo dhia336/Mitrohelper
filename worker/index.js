@@ -2,6 +2,9 @@
 // Plain vars live in wrangler.toml (SUPABASE_URL, ALLOWED_ORIGIN). Secrets (set once): SUPABASE_SERVICE_KEY, CRON_KEY, TURNSTILE_SECRET (optional).
 import{adminRoute}from'./admin.js';
 const int=x=>Number.isInteger(x)&&x>0&&x<1e12, devOk=d=>typeof d=='string'&&d.length>=16&&d.length<=64;
+// v0.66 invite code = 8 symbols of HMAC-SHA256(secret, device id): the device id is never in a link and cannot be recovered from the code. Secret = INVITE_SECRET (wrangler secret put INVITE_SECRET); until it is set the service key is used as the key, so nothing breaks. Alphabet has no I/O (matches the SQL regex).
+const IA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',REFRE=/^[A-HJ-NP-Z2-9]{8}$/;
+async function icode(env,dev){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(env.INVITE_SECRET||('inv|'+env.SUPABASE_SERVICE_KEY)),{name:'HMAC',hash:'SHA-256'},false,['sign']),s=new Uint8Array(await crypto.subtle.sign('HMAC',k,e.encode('inv|'+dev)));let c='';for(let i=0;i<8;i++)c+=IA[s[i]&31];return c}
 export default{async fetch(req,env,ctx){
  const u=new URL(req.url),p=u.pathname;
  if(p=='/admin'||p=='/admin/'||p.startsWith('/api/admin/')){ // v0.35 admin: own auth, own headers, NO cors (see worker/admin.js)
@@ -31,7 +34,7 @@ export default{async fetch(req,env,ctx){
   if(req.method!='POST')return J({r:'bad'},404);
   if(!al.includes('*')&&o&&!al.includes(o))return J({r:'bad'},403);
   const b=await req.json().catch(()=>null);if(!b||!devOk(b.dev))return J({r:'bad'},400);
-  if(p=='/api/hit'){const src=typeof b.src=='string'&&/^[a-z0-9_-]{0,20}$/i.test(b.src)?b.src:'';const a={p_dev:b.dev,p_src:src,p_sa:b.sa===true};const q=await sb('rpc/hit_streak',a);if(q&&typeof q=='object'&&typeof q.r=='string')return J(q.st?{r:q.r,st:{c:+q.st.c||0,b:+q.st.b||0}}:{r:q.r}); /* v0.65: visit + streak in one call; if migrate_v35 is not run yet, fall back to plain hit() */ const r=await sb('rpc/hit',a);return typeof r=='string'?J({r}):J({r:'db'},500)} // v0.28: anonymous once-a-day visit (no IP stored)
+  if(p=='/api/hit'){const src=typeof b.src=='string'&&/^[a-z0-9_-]{0,20}$/i.test(b.src)?b.src:'';const a={p_dev:b.dev,p_src:src,p_sa:b.sa===true};const ref=typeof b.ref=='string'&&REFRE.test(b.ref)?b.ref:null,v2=await sb('rpc/hit_v2',{...a,p_code:await icode(env,b.dev),p_ref:ref});if(v2&&typeof v2=='object'&&typeof v2.r=='string')return J(v2.st?{r:v2.r,st:{c:+v2.st.c||0,b:+v2.st.b||0},iv:{c:REFRE.test(v2.iv&&v2.iv.c)?v2.iv.c:'',v:+(v2.iv&&v2.iv.v)||0}}:{r:v2.r}); /* v0.66: visit + streak + invite code/count in one call (migrate_v36); older SQL falls back to hit_streak, then hit */ const q=await sb('rpc/hit_streak',a);if(q&&typeof q=='object'&&typeof q.r=='string')return J(q.st?{r:q.r,st:{c:+q.st.c||0,b:+q.st.b||0}}:{r:q.r}); /* v0.65: visit + streak in one call; if migrate_v35 is not run yet, fall back to plain hit() */ const r=await sb('rpc/hit',a);return typeof r=='string'?J({r}):J({r:'db'},500)} // v0.28: anonymous once-a-day visit (no IP stored)
   if(p=='/api/mine'){const r=await sb('rpc/my_posts',{p_dev:b.dev});return r&&typeof r=='object'?J({r}):J({r:'db'},500)} // v0.47: ids of what this device posted/voted (private to the device id)
   if(p=='/api/me'){const r=await sb('rpc/my_stats',{p_dev:b.dev});return r&&typeof r=='object'?J({r}):J({r:'db'},500)} // v0.28: {reports,confirms} of this device, last 30 days
   const ip=req.headers.get('CF-Connecting-IP')||'?',base={p_dev:b.dev,p_ip:ip};let fn,args,human=false;

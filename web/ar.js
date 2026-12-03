@@ -175,4 +175,7 @@ window.AR={
   skb:'أحسن سلسلة: {n}', // Best: {n}
   skr:'هذا أحسن رقم عندك', // Your personal best
   skm:'يعيّشك! أيّام ورا بعضها: {n}. كمّل هكّا', // Nice! {n} days in a row. Keep it up
+  ivn:'يعيّشك على المشاركة! ناس عزمتهم وولّاو يستعملو: +{n}', // Thanks for sharing! People you invited who became active: +{n}
+  ivc:'ناس جابهم الرابط متاعك: {n}', // Valid invites: {n}
+  ivh:'شارك الرابط متاعك. الدعوة تتحسب كان الشخص الجديد يرجع في نهار آخر ولا يبعث تبليغ.', // Share your link. An invite counts when the new person comes back another day or sends a report.
 };
