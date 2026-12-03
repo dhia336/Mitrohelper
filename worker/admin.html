@@ -247,6 +247,7 @@ try{Object.assign(F,JSON.parse(sessionStorage.mhF||'{}'))}catch{}
 const saveF=()=>{try{sessionStorage.mhF=JSON.stringify(F)}catch{}};
 const qs=o=>Object.entries(o).filter(([,v])=>v!==''&&v!=null).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
 const flags=r=>[r.hidden&&h('span',{class:'fl a'},'hidden'),r.paused&&h('span',{class:'fl a'},'paused'),r.banned&&h('span',{class:'fl r'},'banned')];
+const TG=[[1,'crowded'],[2,'empty'],[4,'old train'],[8,'new train']],tagsF=r=>TG.filter(x=>(r.tags|0)&x[0]).map(x=>h('span',{class:'fl'},x[1])); // v0.67 rider tags (bit mask from sightings.tags)
 const dirT=d=>d=='a'?'→ last':'→ first';
 const devBtn=k=>h('button',{class:'dv',title:k+' (open profile)',onclick:()=>drawer(k)},sh(k));
 
@@ -264,12 +265,12 @@ function buildMod(){
  const paintBulk=()=>{bulk.classList.toggle('hide',!sel.size);bulk.replaceChildren(h('b',null,sel.size+' selected'),h('button',{class:'sm dg',onclick:async()=>{if(!confirm('Delete '+sel.size+' sightings?'))return;let n=0;for(const id of [...sel]){const r=await api('act',{a:'del_sighting',id,note:'bulk'});if(r.j.r=='ok')n++}toast('Deleted '+n,n!=sel.size);sel.clear();reload()}},'Delete selected'),h('button',{class:'sm',onclick:()=>{sel.clear();paintRows()}},'Clear'))};
  const paintRows=()=>{
   const all=h('input',{type:'checkbox','aria-label':'Select all',checked:!!(rows.length&&rows.every(r=>sel.has(r.id))),onchange:e=>{rows.forEach(r=>e.target.checked?sel.add(r.id):sel.delete(r.id));paintRows()}});
-  res.replaceChildren(h('div',{class:'box'},h('table',null,h('tr',null,h('th',null,all),['When','Line','Station','Dir','👍','👎','Flags','Device',''].map((x,i)=>h('th',{class:i>=3&&i<=6?'hm':''},x))),
+  res.replaceChildren(h('div',{class:'box'},h('table',null,h('tr',null,h('th',null,all),['When','Line','Station','Tags','Dir','👍','👎','Flags','Device',''].map((x,i)=>h('th',{class:i>=4&&i<=7?'hm':''},x))),
    rows.length?rows.map(r=>h('tr',{class:sel.has(r.id)?'sel':''},h('td',null,h('input',{type:'checkbox','aria-label':'Select',checked:sel.has(r.id),onchange:e=>{e.target.checked?sel.add(r.id):sel.delete(r.id);paintRows()}})),
-    h('td',{title:tm(r.seen_at)},ago(r.seen_at)),h('td',null,lineBadge(r.line,LC[r.line])),h('td',null,r.station),h('td',{class:'hm'},dirT(r.dir)),h('td',{class:'hm'},r.up),h('td',{class:'hm'},r.down),h('td',{class:'hm'},flags(r)),h('td',null,devBtn(r.dev)),
+    h('td',{title:tm(r.seen_at)},ago(r.seen_at)),h('td',null,lineBadge(r.line,LC[r.line])),h('td',null,r.station),h('td',null,tagsF(r)),h('td',{class:'hm'},dirT(r.dir)),h('td',{class:'hm'},r.up),h('td',{class:'hm'},r.down),h('td',{class:'hm'},flags(r)),h('td',null,devBtn(r.dev)),
     h('td',null,h('button',{class:'sm dg',onclick:()=>act('del_sighting',{id:r.id,note:'sighting'},'Delete this sighting?')},'Delete'),' ',
      !r.banned&&h('button',{class:'sm dg',onclick:()=>act('ban',{k:r.dev,note:'from sighting '+r.id},'Ban this device?')},'Ban'))))
-   :h('tr',null,h('td',{class:'mu',colspan:10},'No sightings match these filters.')))));
+   :h('tr',null,h('td',{class:'mu',colspan:11},'No sightings match these filters.')))));
   sum.textContent='Showing '+rows.length+' of '+total+(Object.entries(F).some(([k,v])=>v&&k!='')?' matching':'')+' sightings';
   mbox.replaceChildren(more&&h('button',{onclick:()=>load(false)},'Load 80 more'));paintBulk()};
  async function load(fresh){const j=await get('recent?'+qs({...F,before:fresh||!rows.length?'':rows[rows.length-1].id}));

@@ -1,7 +1,8 @@
 // ONE Worker = website (web/ via the ASSETS binding) + API (/api/*). The only thing allowed to write to Supabase.
 // Plain vars live in wrangler.toml (SUPABASE_URL, ALLOWED_ORIGIN). Secrets (set once): SUPABASE_SERVICE_KEY, CRON_KEY, TURNSTILE_SECRET (optional).
 import{adminRoute}from'./admin.js';
-const int=x=>Number.isInteger(x)&&x>0&&x<1e12, devOk=d=>typeof d=='string'&&d.length>=16&&d.length<=64;
+const int=x=>Number.isInteger(x)&&x>0&&x<1e12, TAGS=[1,2,4,5,6,8,9,10], tagsOf=x=>x==null||x===0?0:TAGS.includes(x)?x:null, // v0.67 tags bit mask: 1 crowded, 2 empty (exclusive), 4 old train, 8 new train (exclusive); absent = 0, anything else = null = refused
+  devOk=d=>typeof d=='string'&&d.length>=16&&d.length<=64;
 // v0.66 invite code = 8 symbols of HMAC-SHA256(secret, device id): the device id is never in a link and cannot be recovered from the code. Secret = INVITE_SECRET (wrangler secret put INVITE_SECRET); until it is set the service key is used as the key, so nothing breaks. Alphabet has no I/O (matches the SQL regex).
 const IA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',REFRE=/^[A-HJ-NP-Z2-9]{8}$/;
 async function icode(env,dev){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(env.INVITE_SECRET||('inv|'+env.SUPABASE_SERVICE_KEY)),{name:'HMAC',hash:'SHA-256'},false,['sign']),s=new Uint8Array(await crypto.subtle.sign('HMAC',k,e.encode('inv|'+dev)));let c='';for(let i=0;i<8;i++)c+=IA[s[i]&31];return c}
@@ -38,7 +39,7 @@ export default{async fetch(req,env,ctx){
   if(p=='/api/mine'){const r=await sb('rpc/my_posts',{p_dev:b.dev});return r&&typeof r=='object'?J({r}):J({r:'db'},500)} // v0.47: ids of what this device posted/voted (private to the device id)
   if(p=='/api/me'){const r=await sb('rpc/my_stats',{p_dev:b.dev});return r&&typeof r=='object'?J({r}):J({r:'db'},500)} // v0.28: {reports,confirms} of this device, last 30 days
   const ip=req.headers.get('CF-Connecting-IP')||'?',base={p_dev:b.dev,p_ip:ip};let fn,args,human=false;
-  if(p=='/api/report'&&int(b.station)&&(b.dir=='a'||b.dir=='b'||b.dir=='x')){fn='report';args={...base,p_station:b.station,p_dir:b.dir};human=true}
+  if(p=='/api/report'&&int(b.station)&&(b.dir=='a'||b.dir=='b'||b.dir=='x')){const tg=tagsOf(b.tags);if(tg===null)return J({r:'bad'},400);fn='report';args={...base,p_station:b.station,p_dir:b.dir,...(tg?{p_tags:tg}:{})};human=true} // v0.67 optional tags (bit mask, validated again in SQL); sent only when non-zero, so an untagged report is exactly the old call
   else if(p=='/api/incident'&&int(b.station)){fn='report_incident';args={...base,p_station:b.station,...(['a','b','x'].includes(b.dir)?{p_dir:b.dir}:{})};human=true}
   else if((p=='/api/vote'||p=='/api/ivote')&&int(b.id)&&(b.v==1||b.v==-1)){fn=p=='/api/vote'?'vote':'vote_incident';args={...base,p_id:b.id,p_v:b.v}}
   else if((p=='/api/unpost'||p=='/api/unvote')&&int(b.id)&&(b.k=='s'||b.k=='i')){fn=p=='/api/unpost'?'remove_post':'remove_vote';args={...base,p_kind:b.k,p_id:b.id}} // v0.47: no CAPTCHA, rate limited in SQL
