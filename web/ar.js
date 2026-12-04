@@ -34,6 +34,7 @@ window.AR={
   wty:'تستنّى هنا', // You’re waiting here
   wtq:'مازلت تستنّى؟ اضغط', // Still waiting? Tap
   wtc:'{n} يستنّاو', // {n} waiting
+  wt1:'{n} يستنّا', // 1 person waiting (singular, Arabic only)
   wtd:'تمّ ✓', // Counted for 15 min
   wtx:'تفسخ', // Removed
 
@@ -164,6 +165,9 @@ window.AR={
 
   // ===== INSTALL APP =====
   inst:'ثبّت التطبيق', // Install app
+  instd:'يتحلّ أسرع من الشاشة الرئيسية، كيف أي تطبيق', // Opens faster from your home screen, like a real app
+  instb:'ثبّت', // Install (button)
+  instx:'سكّر', // Close (install card)
   ios:'آيفون: مشاركة ثم «إضافة إلى الشاشة الرئيسية»', // iPhone: Share, then “Add to Home Screen”
   // ===== TRAVEL TIMES (v0.64) =====
   ttt:'وقت الرحلة', // Travel times

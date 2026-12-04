@@ -257,3 +257,10 @@ SQL `supabase/migrate_v37.sql` (run it BEFORE deploying the Worker; test databas
 - **Texts**: ar in `web/ar.js` (keys `tgo`, `tg1`..`tg4`, a new 'how it works' item, tour caption 5), fr/en in `T` (same keys). The first-run tour step 5 shows the chip row (not clickable) and its caption mentions the tags.
 - **Admin**: Moderate list has a 'Tags' column (`admin_recent()` rows carry `tags`). The device drawer's 'Latest sightings' does not show tags yet.
 - **Deploy order**: test DB: `migrate_v37.sql`, then `test_tags.sql` (must end with `ALL 38 CHECKS PASS`); staging Worker + web; then production: `migrate_v37.sql`, then `npx wrangler deploy`. Fresh test DB: `rebuild_test_db.sql` already includes v37.
+
+## v0.68: install card (PROGRESS 105)
+`web/app.js` (`instShow`, `instMaybe`, `instOff`), `web/ar.js` (`instd`, `instb`, `instx`), fr/en in `T`, `web/style.css`, `web/sw.js` (mh85). The old always-visible bare install button/text in `#inst` is replaced by ONE dismissible card under the header.
+- **Shown only when** the app is not installed (`display-mode: standalone` / `navigator.standalone`) AND the browser can install it (Chrome/Edge/Samsung `beforeinstallprompt`: card with an Install button) or it is an iPhone/iPad (Apple has no install button: the card shows the Share, Add to Home Screen steps). Firefox: nothing.
+- **When**: never during the first-run tour, a first-run visitor, or an open sheet; from the 2nd distinct day of use (`localStorage.instD`, last 5 UTC days) or about 5 s after a successful report (once the sheet has closed).
+- **Snooze**: x or a cancelled install = 14 days (`localStorage.instNo` = timestamp); accepted install or `appinstalled` = about 10 years.
+
