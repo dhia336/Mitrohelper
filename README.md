@@ -258,9 +258,9 @@ SQL `supabase/migrate_v37.sql` (run it BEFORE deploying the Worker; test databas
 - **Admin**: Moderate list has a 'Tags' column (`admin_recent()` rows carry `tags`). The device drawer's 'Latest sightings' does not show tags yet.
 - **Deploy order**: test DB: `migrate_v37.sql`, then `test_tags.sql` (must end with `ALL 38 CHECKS PASS`); staging Worker + web; then production: `migrate_v37.sql`, then `npx wrangler deploy`. Fresh test DB: `rebuild_test_db.sql` already includes v37.
 
-## v0.68: install card (PROGRESS 105)
-`web/app.js` (`instShow`, `instMaybe`, `instOff`), `web/ar.js` (`instd`, `instb`, `instx`), fr/en in `T`, `web/style.css`, `web/sw.js` (mh85). The old always-visible bare install button/text in `#inst` is replaced by ONE dismissible card under the header.
-- **Shown only when** the app is not installed (`display-mode: standalone` / `navigator.standalone`) AND the browser can install it (Chrome/Edge/Samsung `beforeinstallprompt`: card with an Install button) or it is an iPhone/iPad (Apple has no install button: the card shows the Share, Add to Home Screen steps). Firefox: nothing.
-- **When**: never during the first-run tour, a first-run visitor, or an open sheet; from the 2nd distinct day of use (`localStorage.instD`, last 5 UTC days) or about 5 s after a successful report (once the sheet has closed).
-- **Snooze**: x or a cancelled install = 14 days (`localStorage.instNo` = timestamp); accepted install or `appinstalled` = about 10 years.
-
+## v0.69: install card stays (PROGRESS 106; replaces the v0.68 snooze rules of PROGRESS 105)
+`web/app.js` (`instShow`, `instOK`, `dp`, `canc`), `web/ar.js` (`inst`, `instd`, `instb`, `instm`), fr/en in `T`, `web/style.css`, `web/sw.js` (mh86). ONE card under the header (`#inst`).
+- **Shown whenever** the app is not installed (`display-mode: standalone` / `navigator.standalone`) AND the browser/phone can install it: Chrome/Edge/Samsung (a saved `beforeinstallprompt`: card with an Install button) or iPhone/iPad (Share, Add to Home Screen steps, no button: Apple has no API). Firefox: nothing.
+- **Always on**: no x, no snooze, no 'second day' or 'after a report' condition, no `localStorage` keys (`instNo`/`instD` are no longer used; old values are ignored). Shown from the first visit, also during the tour.
+- **Cancelled install**: the saved event is single-use, so the card stays with a 'browser menu, then Install app' hint (`instm`, no button) until the browser fires a new `beforeinstallprompt` (button comes back).
+- **Removed** by `appinstalled`, an accepted install, or running as the installed app. A language switch re-renders the card text.

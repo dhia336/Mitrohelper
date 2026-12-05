@@ -167,7 +167,7 @@ window.AR={
   inst:'ثبّت التطبيق', // Install app
   instd:'يتحلّ أسرع من الشاشة الرئيسية، كيف أي تطبيق', // Opens faster from your home screen, like a real app
   instb:'ثبّت', // Install (button)
-  instx:'سكّر', // Close (install card)
+  instm:'من قايمة المتصفح (⋮) اختار «تثبيت التطبيق»', // Browser menu, then Install app (shown after a cancelled install)
   ios:'آيفون: مشاركة ثم «إضافة إلى الشاشة الرئيسية»', // iPhone: Share, then “Add to Home Screen”
   // ===== TRAVEL TIMES (v0.64) =====
   ttt:'وقت الرحلة', // Travel times
