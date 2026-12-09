@@ -106,7 +106,7 @@ function render(){adapt();
  // v0.36: new cards are inserted BEFORE the old ones are removed (page never gets short = no scroll clamp to the top after a vote) + scroll restore
  // v0.35: keep the hero (and its running tram animation + image) alive across refreshes; only the chips and everything below it are replaced
  const old=v.querySelector(':scope>.hero');
- if(old&&v.dataset.hl==lang){const tp=document.createElement('template');tp.innerHTML=html;const nh=tp.content.querySelector('.hero');old.querySelector('.hc').replaceWith(nh.querySelector('.hc'));nh.remove();const y=scrollY,gone=[];for(let n=old.nextSibling;n;n=n.nextSibling)gone.push(n);old.after(tp.content);gone.forEach(n=>n.remove());if(scrollY!==y){lz?lz.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y)}}
+ if(old&&v.dataset.hl==lang){const tp=document.createElement('template');tp.innerHTML=html;const nh=tp.content.querySelector('.hero');old.querySelector('.hc').replaceWith(nh.querySelector('.hc'));nh.remove();const y=scrollY,A=anc(y),gone=[];for(let n=old.nextSibling;n;n=n.nextSibling)gone.push(n);old.after(tp.content);gone.forEach(n=>n.remove());keepY(y,A)}
  else{v.innerHTML=html;v.dataset.hl=lang}
  upd();spy();
  seen=1}
@@ -174,7 +174,7 @@ document.addEventListener('click',async e=>{const g=s=>e.target.closest(s);let b
  else if(g('[data-last]')){buzz();const o=LAST();if(o){S.l=o.l;S.s=o.s;S.step=3;sheet()}}
  else if(g('.scrim')){S={};sheet()}
  else if(b=g('[data-ln]')){buzz();S.l=b.dataset.ln;S.step=2;sheet()}
- else if(b=g('[data-j]')){buzz();const c=document.getElementById('l'+b.dataset.j);if(c){if(lz)lz.scrollTo(c,{offset:-(document.querySelector('header').offsetHeight+document.querySelector('.jb').offsetHeight+8)});else c.scrollIntoView({behavior:'smooth',block:'start'})}}
+ else if(b=g('[data-j]')){buzz();jumpTo(b.dataset.j)}
  else if(b=g('[data-s]')){buzz();S.s=+b.dataset.s;S.tg=0;S.step=3;sheet()}
  else if(g('[data-bk]')){S.step--;sheet()}
  else if(b=g('[data-inst]')){buzz();if(dp){const p=dp;dp=null;p.prompt();Promise.resolve(p.userChoice).then(c=>{canc=c&&c.outcome=='accepted'?0:1;instShow()}).catch(()=>{canc=1;instShow()})}}
@@ -184,8 +184,28 @@ document.addEventListener('click',async e=>{const g=s=>e.target.closest(s);let b
 // v0.36 jump bar highlights the line currently in view (passive scroll, rAF-throttled; re-applied after every render)
 let spyQ=0;function spy(){const bar=document.querySelector('.jb');if(!bar)return;const top=document.querySelector('header').offsetHeight+bar.offsetHeight+24;let cur='';for(const c of document.querySelectorAll('section.card')){if(c.getBoundingClientRect().top<=top)cur=c.id.slice(1);else break}bar.querySelectorAll('.lj').forEach(b=>b.classList.toggle('cur',b.dataset.j==cur))}
 addEventListener('scroll',()=>{if(!spyQ)spyQ=requestAnimationFrame(()=>{spyQ=0;spy()})},{passive:true});
+// v0.70: scroll helpers. (1) A jump-bar scroll is never interrupted: while it runs, tick()/render() wait (jmpOn) and run once it ends; the goal is re-measured at the end and corrected if the layout moved. (2) After a re-render the page keeps the first visible card at the same place on screen (anc/keepY) instead of the same pixel offset, so a change in cards ABOVE the viewport no longer pushes the page up or down.
+let jmpOn=0,jmpFin=null;
+const setY=y=>lz?lz.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y);
+const jbOff=()=>{const jb=document.querySelector('.jb');return document.querySelector('header').offsetHeight+(jb?jb.offsetHeight:0)+8};
+function anc(y){if(y<60)return null;const top=jbOff();for(const c of document.querySelectorAll('section.card')){const r=c.getBoundingClientRect();if(r.bottom>top+8)return{id:c.id,t:r.top}}return null}
+function keepY(y,A){const c=A&&document.getElementById(A.id);let d=0;if(c)d=c.getBoundingClientRect().top-A.t;else if(scrollY!==y)d=y-scrollY;if(Math.abs(d)>.5)setY(scrollY+d)}
+function jumpTo(id){
+ const el=()=>document.getElementById('l'+id);if(!el())return;
+ if(jmpFin)jmpFin(0);
+ const goal=()=>{const e=el();return e?Math.max(0,Math.round(e.getBoundingClientRect().top+scrollY-jbOff())):null};
+ let idle,cap;
+ const ev=['wheel','touchstart','keydown'];
+ const fin=fix=>{clearTimeout(idle);clearTimeout(cap);removeEventListener('scroll',bump);ev.forEach(e=>removeEventListener(e,usr));jmpOn=0;jmpFin=null;tick();if(fix){const g=goal();if(g!=null&&Math.abs(g-scrollY)>3)setY(g)}};
+ const bump=()=>{clearTimeout(idle);idle=setTimeout(()=>fin(1),160)};
+ const usr=()=>fin(0);
+ jmpOn=1;jmpFin=fin;
+ addEventListener('scroll',bump,{passive:true});ev.forEach(e=>addEventListener(e,usr,{passive:true}));
+ idle=setTimeout(()=>fin(1),350);cap=setTimeout(()=>fin(1),2500);
+ const g=goal();
+ if(lz)lz.scrollTo(g);else scrollTo({top:g,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 let sig='';const sg=()=>JSON.stringify([lv,li,cnt,W,mw()])+(MW&&Date.now()-MW.at>=6e5?'q':'')+lv.concat(li).map(x=>mins(x.last_at||x.seen_at)).join();
-function tick(){const g=sg();if(g!==sig){sig=g;render()}} // re-render only if data or any 'min ago' changed
+function tick(){if(jmpOn)return;const g=sg();if(g!==sig){sig=g;render()}} // re-render only if data or any 'min ago' changed
 // v0.29 leaderboard: generated nicknames (server sends word indexes, no user text), weekly/last week/30 days, cached in localStorage so it shows instantly and offline
 const NKW={en:[['Blue','Green','Swift','Calm','Golden','Early','Lucky','Brave','Bright','Kind','Night','Keen'],['Train','Metro','Carthage','Hannibal','Olive','Couscous','Falcon','Fennec','Traveler','Driver','Bridge','Bardo']],
 fr:[['bleu','vert','rapide','calme','doré','matinal','chanceux','brave','brillant','gentil','nocturne','vif'],['Train','Métro','Carthage','Hannibal','Olivier','Couscous','Faucon','Fennec','Voyageur','Conducteur','Pont','Bardo']],
@@ -282,7 +302,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&TU)tourEnd()});
 (async()=>{setLang(lang);try{const d=await get('/data?v=11');lines=d.lines.filter(l=>l.kind!='bus');bl=d.lines.filter(l=>l.kind=='bus');sts=d.stations}catch(_){toast(t('err'))}
  seen=0;await refresh();loadMine();if(location.hash=='#tour'||(!nwRet()&&!tuDone()))setTimeout(tour,1200); // v0.61 first-run tour
  loadTy().then(()=>{sig='';tick()});setInterval(()=>loadTy().then(()=>{sig='';tick()}),18e5);
- const poll=()=>{pto=setTimeout(async()=>{if(!document.hidden)await refresh(true);poll()},pdl)};poll();setInterval(()=>{if(!document.hidden){tick();upd()}},10000);
+ const poll=()=>{pto=setTimeout(async()=>{if(!document.hidden)await refresh(true);poll()},pdl)};poll();setInterval(()=>{if(!document.hidden){tick();if(!jmpOn)upd()}},10000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();clearTimeout(pto);poll()}})})();
 // v0.69 install card: ONE small card under the header (#inst) that STAYS as long as the app is NOT installed and this browser/phone can install it (Chrome/Edge/Samsung: beforeinstallprompt, card with an Install button; iPhone/iPad: Share, Add to Home Screen steps, Apple has no install button). No x, no snooze, no day/report condition. A cancelled install keeps the card (the saved event is single-use, so the button is replaced by a 'browser menu' hint until the browser fires a new event); appinstalled or running as an installed app removes it. Firefox (no install event): nothing shown.
 var instOK=0;let dp,canc=0;const inApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,isIos=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);

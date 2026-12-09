@@ -264,3 +264,6 @@ SQL `supabase/migrate_v37.sql` (run it BEFORE deploying the Worker; test databas
 - **Always on**: no x, no snooze, no 'second day' or 'after a report' condition, no `localStorage` keys (`instNo`/`instD` are no longer used; old values are ignored). Shown from the first visit, also during the tour.
 - **Cancelled install**: the saved event is single-use, so the card stays with a 'browser menu, then Install app' hint (`instm`, no button) until the browser fires a new `beforeinstallprompt` (button comes back).
 - **Removed** by `appinstalled`, an accepted install, or running as the installed app. A language switch re-renders the card text.
+
+## v0.70: scroll stability (PROGRESS 107)
+`web/app.js`, `web/sw.js` (mh87) only. Jump-bar taps go through `jumpTo()`: the board does not re-render while that scroll runs (`jmpOn`, `tick()` waits), the goal is re-measured at the end. After every re-render `anc()`/`keepY()` keep the first visible card at the same screen position instead of the same pixel offset, so changes in cards above the viewport no longer push the page up or down. Not run in a browser yet (untested). No SQL, no Worker change.
