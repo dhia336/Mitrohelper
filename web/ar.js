@@ -170,6 +170,7 @@ window.AR={
   instm:'من قايمة المتصفح (⋮) اختار «تثبيت التطبيق»', // Browser menu, then Install app (shown after a cancelled install)
   ios:'آيفون: مشاركة ثم «إضافة إلى الشاشة الرئيسية»', // iPhone: Share, then “Add to Home Screen”
   // ===== TRAVEL TIMES (v0.64) =====
+  mnu:'القائمة',
   ttt:'وقت الرحلة', // Travel times
   tth:'معدّل الدقائق بين محطّة وأخرى، محسوب من تبليغات الناس. اضغط على محطّة الانطلاق ثمّ على محطّة الوصول.', // Average minutes between stations from riders’ reports. Tap start, then end
   tto:'توّا اضغط على محطّة الوصول.', // Now tap your end station

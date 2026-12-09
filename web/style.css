@@ -309,3 +309,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 #inst .ib{padding:.45rem .9rem;border:0;border-radius:999px;background:var(--gr);color:#fff;font-weight:800;flex:none}
 @keyframes instIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#inst .ic2{animation:none}}
+
+/* v0.71 hero menu (leaderboard + feedback), streak line inside the leaderboard sheet */
+.hmn{position:absolute;z-index:3;top:.8rem;inset-inline-start:1rem}.hmn .shr.hs{position:static;inset:auto}.mnb svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.mnl{position:absolute;top:calc(100% + .4rem);inset-inline-start:0;min-width:12rem;display:flex;flex-direction:column;padding:.3rem;border-radius:var(--r2);background:var(--cd);color:var(--ink);box-shadow:0 6px 24px #0004}.mnl[hidden]{display:none}
+.mnl button{display:flex;align-items:center;gap:.6rem;min-height:2.6rem;padding:.3rem .8rem;border:0;border-radius:.6rem;background:none;color:inherit;font-weight:800;font-size:.9rem;text-align:start}.mnl button:active{background:color-mix(in srgb,var(--ink) 8%,transparent)}.mnl svg{width:1.15rem;height:1.15rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skl{display:flex;align-items:center;gap:.4rem;margin:.6rem 0 0;font-size:.9rem}.skl b{font-weight:800}.skl .fl{width:1.2rem;height:1.2rem;flex:none;stroke:none;overflow:visible}.skl .f1{fill:#ff9d1a}.skl .f2{fill:#fff1a8}
