@@ -316,3 +316,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 /* v0.65 opened-days streak chip: a small pill UNDER the title (beside it, it cut 'MitroHelper' on every phone: the title only has ~90-105px). Class is .stk because .sk is the loading skeleton. Shown only when the streak is 2+ */
 .tt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}.tt h1{flex:none;max-width:100%;line-height:1.05}
 .ttb:active{transform:scale(.95);filter:brightness(.93)}
+
+/* v0.74 lite mode (class set in index.html for data-saver, 2G, <=2 GB RAM, <=4 cores): same as reduced motion */
+.lite *,.lite ::before,.lite ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.lite .rp,.lite #fx,.lite .rt{display:none}

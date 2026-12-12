@@ -1,6 +1,6 @@
 // v0.21 theme toggle + tap animations. No dependencies. Everything is skipped under prefers-reduced-motion (the theme still switches, instantly).
 (()=>{
-const H=document.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)'),mq=matchMedia('(prefers-color-scheme:dark)'),$=(a,b)=>a+Math.random()*(b-a);
+const H=document.documentElement,rm0=matchMedia('(prefers-reduced-motion:reduce)'),rm={get matches(){return rm0.matches||H.classList.contains('lite')}},mq=matchMedia('(prefers-color-scheme:dark)'),$=(a,b)=>a+Math.random()*(b-a);
 const stored=()=>{try{const v=localStorage.theme;return v==='light'||v==='dark'?v:''}catch(_){return''}};
 
 // ---- theme: default = system; the toggle stores an explicit choice ----
