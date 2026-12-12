@@ -319,3 +319,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 /* v0.74 lite mode (class set in index.html for data-saver, 2G, <=2 GB RAM, <=4 cores): same as reduced motion */
 .lite *,.lite ::before,.lite ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.lite .rp,.lite #fx,.lite .rt{display:none}
+
+/* v0.75 travel times sheet: hint wraps (the global .sm is nowrap+ellipsis), smaller names, slim empty gaps before a start station is tapped */
+.ttv p.sm{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}.ttv li.sn button{font-size:.95rem}.ttv li.gp:empty{min-height:.6rem;padding:0}

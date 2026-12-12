@@ -20,7 +20,7 @@ const LN=l=>l=='TGM'?'TGM':isB(l)?t('bus')+' '+DL(l):t('line')+' '+l,isB=l=>bl.s
 const byLine=l=>sts.filter(s=>s.line_id==l).sort((a,b)=>a.pos-b.pos);
 const ends=l=>{const x=byLine(l);return{a:x[x.length-1],b:x[0]}};
 let clk=0; // server-minus-device clock offset (from /api/live 't'), so 'min ago' is right even if the phone clock is off
-let ST=45;const CW=45,LMIN=15,LMAX=90,mins=d=>Math.max(0,Math.floor((Date.now()+clk-new Date(d))/6e4));
+let ST=45;const CW=45,LMIN=45,LMAX=45,mins=d=>Math.max(0,Math.floor((Date.now()+clk-new Date(d))/6e4));
 const durX=m=>{const U=lang=='ar'?['ي','س','د']:lang=='fr'?['j','h','min']:['d','h','min'],f=(v,k)=>v?(lang=='en'?v+U[k]:v+' '+U[k]):'',d=Math.floor(m/1440),h=Math.floor(m%1440/60),n=m%60;return m<1?(lang=='ar'?'توّا':lang=='fr'?'à l’instant':'now'):(m<1440?[f(h,1),f(n,2)]:[f(d,0),f(h,1)]).filter(Boolean).join(' ')}; // compact: 18min, 1h 18min, 1d 1h
 const agoX=m=>m<60?t('ago')(m):lang=='ar'?'قبل '+durX(m):lang=='fr'?'il y a '+durX(m):durX(m)+' ago';
 const ARW=d=>`<svg class="aw" viewBox="0 0 24 24" aria-hidden="true"><path d="${d=='a'?'M12 4v15M5.5 12.5 12 19l6.5-6.5':'M12 20V5M5.5 11.5 12 5l6.5 6.5'}"/></svg>`; // bold arrow: a = down (toward the last station), b = up
@@ -241,7 +241,7 @@ function ttHTML(){const l=AL().find(x=>x.id==S.l);if(!l)return'';const ss=byLine
  else if(fi>=0&&ti>=0){const r=sum(fi,ti);res=r.k?`<div class="ttr no"><strong>${t('ttg').replace('{k}',r.k)}</strong></div>`:`<div class="ttr"><strong>≈ ${durX(Math.max(1,Math.round(r.m)))}</strong><span>${r.n} ${t('ttp')}</span></div>`}
  else res=`<p class="mu sm">${t(fi>=0?'tto':'tth')}</p>`;
  const rows=ss.map((s,i)=>{const c=i==fi||fi<0?'':(r=>r.k?'':'≈'+Math.round(r.m))(sum(fi,i)),cls=(i==fi?' st':'')+(i==ti?' en':'')+(fi>=0&&ti>=0&&i>Math.min(fi,ti)&&i<Math.max(fi,ti)?' mid':'');
-  return (i?`<li class="gp"><span>${fi<0?'':H[i-1]==null?'–':fmt(H[i-1])+' '+U}</span></li>`:'')+`<li class="sn${cls}"><button data-ts="${s.id}"><i class="dot"></i><span class="nm">${nm(s)}</span><em>${i==fi?t('tts'):i==ti?t('ttd'):''}</em><strong>${c}</strong></button></li>`}).join('');
+  return (i?`<li class="gp">${fi<0?'':`<span>${H[i-1]==null?'–':fmt(H[i-1])+' '+U}</span>`}</li>`:'')+`<li class="sn${cls}"><button data-ts="${s.id}"><i class="dot"></i><span class="nm">${nm(s)}</span><em>${i==fi?t('tts'):i==ti?t('ttd'):''}</em><strong>${c}</strong></button></li>`}).join('');
  return `<div class="ttv" style="--c:${l.color};--ct:${fg(l.color)}"><div class="top"><h2><span class="bd">${DL(l.id)}</span>${t('ttt')}</h2></div>${res}${fi>=0?`<button class="tc" data-tc>${t('ttc')}</button>`:''}<ol>${rows}</ol><p class="mu sm">${t('ttf')}</p><button class="hx" data-x>${t('hwx')}</button></div>`}
 let TY=null;
 const tyK=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Tunis',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date()),w=p.find(x=>x.type=='weekday').value,h=+p.find(x=>x.type=='hour').value%24;return (/Sat|Sun/.test(w)?'we':'wd')+(h>=6&&h<9?1:h>=9&&h<16?2:h>=16&&h<20?3:4)};
@@ -348,3 +348,5 @@ if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;l
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;try{if(Date.now()-(+sessionStorage.swr||0)<30000)return;sessionStorage.swr=Date.now()}catch(_){}rl=1;location.reload()});
  navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})}
 setTimeout(()=>{try{loadHt()}catch(_){}},4000);
+// v0.75: weak devices are counted (index.html sets window.LITE = reasons): one anonymous ping a day, 5 s after start, so a slow phone is never delayed by it
+if(window.LITE)setTimeout(()=>{try{const d=tday();if(localStorage.liteDay!==d)post('/lite',{why:window.LITE}).then(r=>{if(r&&r.r=='ok')localStorage.liteDay=d}).catch(()=>{})}catch(_){}},5000);
