@@ -169,8 +169,8 @@ window.AR={
   instb:'ثبّت', // Install (button)
   instm:'من قايمة المتصفح (⋮) اختار «تثبيت التطبيق»', // Browser menu, then Install app (shown after a cancelled install)
   ios:'آيفون: مشاركة ثم «إضافة إلى الشاشة الرئيسية»', // iPhone: Share, then “Add to Home Screen”
-  // ===== TRAVEL TIMES (v0.64) =====
   mnu:'القائمة',
+  // ===== TRAVEL TIMES (v0.64) =====
   ttt:'وقت الرحلة', // Travel times
   tth:'معدّل الدقائق بين محطّة وأخرى، محسوب من تبليغات الناس. اضغط على محطّة الانطلاق ثمّ على محطّة الوصول.', // Average minutes between stations from riders’ reports. Tap start, then end
   tto:'توّا اضغط على محطّة الوصول.', // Now tap your end station
@@ -182,6 +182,7 @@ window.AR={
   ttd:'وصول', // End
   ttp:'محطّات', // stops
   ttf:'تقدير مبني على تبليغات الناس، موش جدول رسمي.', // Crowd-based estimate, not an official timetable
+  skn:'أيّام ورا بعضها: {n}', // {n} days in a row (number after the noun on purpose: no plural agreement)
   skn:'أيّام ورا بعضها: {n}', // {n} days in a row (number after the noun on purpose: no plural agreement)
   skb:'أحسن سلسلة: {n}', // Best: {n}
   skr:'هذا أحسن رقم عندك', // Your personal best

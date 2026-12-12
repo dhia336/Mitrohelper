@@ -116,8 +116,8 @@ const NEWV='0.54',nwRet=()=>{try{return!!(localStorage.nrep||localStorage.lastRe
 function nwDot(){const q=document.querySelector('.hq');if(!q)return;let seen='';try{seen=localStorage.nwSeen}catch(_){}const on=nwRet()&&seen!==NEWV;let d=q.querySelector('.nd');if(on&&!d){d=document.createElement('i');d.className='nd';q.append(d)}else if(!on&&d)d.remove()}
 const CTX=()=>'v0.53 '+innerWidth+'x'+innerHeight+' '+lang+(matchMedia('(display-mode: standalone)').matches?' pwa':''); // v0.45: sent with feedback (no personal data); bump the version when releasing
 function sheet(){const w=$('#sh'),p=$('#pan');w.classList.toggle('on',!!S.on);if(!S.on)return;p.dataset.m=S.mode;
- if(S.mode=='lb'){p.innerHTML=lbHTML();return}
  if(S.mode=='tt'){p.innerHTML=ttHTML();return}
+ if(S.mode=='lb'){p.innerHTML=lbHTML();return}
  if(S.mode=='fb'){const K=['idea','bug','other'],k=S.k||'idea';
   if(S.fbok){p.innerHTML=`<div class="ok fbd"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>${t('fbo')}<button class="hx" data-x>${t('hwx')}</button></div>`;return}
   p.innerHTML=`<div class="fb"><div class="top"><h2>${t('fbt')}</h2></div><div class="fk" role="radiogroup">${K.map((x,i)=>`<button class="${x==k?'on':''}" data-fk="${x}" role="radio" aria-checked="${x==k}">${t('fk'+(i+1))}</button>`).join('')}</div><textarea id="fbm" dir="auto" maxlength="1000" rows="5" aria-label="${t('fbt')}" placeholder="${t('fbp')[K.indexOf(k)]}"></textarea><div class="fc"><span class="mu sm">${t('fbh')}</span><small id="fbn"></small></div><button class="hx" data-fs>${t('fbs')}</button></div>`;
@@ -229,17 +229,20 @@ function lbHTML(){const p=S.p||'week',d=LB[p],me=p=='week'?ME:null;
   return `<li class="${you?'you':''}">${r.r<4?`<span class="mdl m${r.r}">${r.r}</span>`:`<span class="rk">${r.r}</span>`}<div class="who"><b>${nk(r.n)}${you?` <i>${t('lyou')}</i>`:''}</b><small class="mt"><span title="${t('lrp')}">${IC('tram')}${r.rp}</span><span title="${t('conf')}">${IC('check')}${r.cf}</span><span title="${r.dy} ${t(r.dy==1?'ldy1':'ldy')}">${IC('cal')}${r.dy}</span>${st?`<span class="ps">${nm(st)}</span>`:''}</small></div><span class="b${bc(r.l)}" style="--c:${L.color};--ct:${fg(L.color)}">${r.l}</span><strong>${r.p}</strong></li>`}).join(''):`<li class="em">${t('lem')}</li>`):`<li class="em">…</li>`;
  return `<div class="lb"><div class="top"><h2>${IC('trophy')}${t('lbt')}</h2></div><div class="lt">${tabs}</div>${LB.off&&d?`<p class="mu sm">⚠ ${t('lof')}</p>`:''}${mine}${skBlock()}${ivBlock()}<ol>${rows}</ol><p class="mu sm">${t('lru').replace('{y}',IC('check','in'))}</p><button class="hx" data-x>${t('hwx')}</button></div>`}
 let HT=null; // v0.64 average minutes between neighbouring stations, both directions pooled: [{l,f,t,n,a,m,b}] (f = station with the lower position), from /api/hops
-async function loadHt(){try{const c=JSON.parse(localStorage.ht||'null');if(c&&Date.now()-c.t<36e5&&!HT)HT=c.r}catch(_){}try{const d=await get('/hops');if(d&&Array.isArray(d.rows)){HT=d.rows;try{localStorage.ht=JSON.stringify({t:Date.now(),r:HT})}catch(_){}}}catch(_){}if(S.mode=='tt')sheet()}
+async function loadHt(){let fresh=0;try{const c=JSON.parse(localStorage.ht||'null');if(c&&Array.isArray(c.r)){if(!HT)HT=c.r;fresh=Date.now()-c.t<18e5}}catch(_){}
+ if(fresh){if(S.mode=='tt')sheet();return}
+ try{const d=await get('/hops');if(d&&Array.isArray(d.rows)){HT=d.rows;try{localStorage.ht=JSON.stringify({t:Date.now(),r:HT})}catch(_){}}}catch(_){}
+ if(HT===null)HT=[];if(S.mode=='tt')sheet()} // v0.73: cached copy shows instantly (any age), refreshed in the background; prefetched 4 s after start
 function ttHTML(){const l=AL().find(x=>x.id==S.l);if(!l)return'';const ss=byLine(l.id),U=lang=='ar'?'د':'min',fmt=v=>String(Math.round(v*10)/10).replace(/\.0$/,'');
  const H=ss.slice(1).map((s,i)=>{const r=HT&&HT.find(z=>z.l==l.id&&z.f==ss[i].id&&z.t==s.id);return r?+r.m:null}); // H[i] = minutes between ss[i] and ss[i+1]
  const sum=(i,j)=>{const a=Math.min(i,j),b=Math.max(i,j);let m=0,k=0;for(let x=a;x<b;x++){if(H[x]==null)k++;else m+=H[x]}return{m,k,n:b-a}};
  const fi=ss.findIndex(s=>s.id==S.tf),ti=ss.findIndex(s=>s.id==S.tt),known=H.filter(x=>x!=null).length;
  let res;if(HT===null)res=`<p class="mu sm">…</p>`;else if(!known)res=`<p class="mu sm">${t('ttn')}</p>`;
  else if(fi>=0&&ti>=0){const r=sum(fi,ti);res=r.k?`<div class="ttr no"><strong>${t('ttg').replace('{k}',r.k)}</strong></div>`:`<div class="ttr"><strong>≈ ${durX(Math.max(1,Math.round(r.m)))}</strong><span>${r.n} ${t('ttp')}</span></div>`}
- else res=`<p class="mu sm">${t(fi>=0?'tto':'tth')}</p>`; // v0.71: no minutes at all until a start station is tapped
+ else res=`<p class="mu sm">${t(fi>=0?'tto':'tth')}</p>`;
  const rows=ss.map((s,i)=>{const c=i==fi||fi<0?'':(r=>r.k?'':'≈'+Math.round(r.m))(sum(fi,i)),cls=(i==fi?' st':'')+(i==ti?' en':'')+(fi>=0&&ti>=0&&i>Math.min(fi,ti)&&i<Math.max(fi,ti)?' mid':'');
   return (i?`<li class="gp"><span>${fi<0?'':H[i-1]==null?'–':fmt(H[i-1])+' '+U}</span></li>`:'')+`<li class="sn${cls}"><button data-ts="${s.id}"><i class="dot"></i><span class="nm">${nm(s)}</span><em>${i==fi?t('tts'):i==ti?t('ttd'):''}</em><strong>${c}</strong></button></li>`}).join('');
- return `<div class="tt" style="--c:${l.color};--ct:${fg(l.color)}"><div class="top"><h2><span class="bd">${DL(l.id)}</span>${t('ttt')}</h2></div>${res}${fi>=0?`<button class="tc" data-tc>${t('ttc')}</button>`:''}<ol>${rows}</ol><p class="mu sm">${t('ttf')}</p><button class="hx" data-x>${t('hwx')}</button></div>`}
+ return `<div class="ttv" style="--c:${l.color};--ct:${fg(l.color)}"><div class="top"><h2><span class="bd">${DL(l.id)}</span>${t('ttt')}</h2></div>${res}${fi>=0?`<button class="tc" data-tc>${t('ttc')}</button>`:''}<ol>${rows}</ol><p class="mu sm">${t('ttf')}</p><button class="hx" data-x>${t('hwx')}</button></div>`}
 let TY=null;
 const tyK=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Tunis',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date()),w=p.find(x=>x.type=='weekday').value,h=+p.find(x=>x.type=='hour').value%24;return (/Sat|Sun/.test(w)?'we':'wd')+(h>=6&&h<9?1:h>=9&&h<16?2:h>=16&&h<20?3:4)};
 const tyG=(l,d)=>{if(!TY||window.CFG.PREDICT===false)return null;const f=k=>TY.find(r=>r.l==l&&r.d==d&&r.k==k&&r.n>=12&&r.dy>=3);return f(tyK())||f('all')||null}; // confident bucket only, else all-day, else nothing
@@ -338,3 +341,4 @@ if(!nwRet()){try{localStorage.nwSeen=NEWV}catch(_){}}nwDot();othHl();
 if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;let rl=0;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;try{if(Date.now()-(+sessionStorage.swr||0)<30000)return;sessionStorage.swr=Date.now()}catch(_){}rl=1;location.reload()});
  navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})}
+setTimeout(()=>{try{loadHt()}catch(_){}},4000);
