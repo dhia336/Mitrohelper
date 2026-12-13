@@ -40,6 +40,7 @@ supabase/test_seed.sql           STAGING ONLY sample data (empties sightings and
 supabase/migrate_v35.sql         opened-days streak: table visit_days (Tunis day per device), my_streak(), hit_streak() used by /api/hit; also in rebuild_test_db.sql
 supabase/migrate_v36.sql         personal invite links: tables inv_codes + invites, my_invites(), hit_v2() (used by /api/hit), admin_inviters(); also in rebuild_test_db.sql
 supabase/migrate_v37.sql         optional tags on a sighting: column sightings.tags (bit mask), report(..., p_tags) replaces the 4-argument report(), live view + admin_recent() carry `tags`; also in rebuild_test_db.sql
+supabase/migrate_v40.sql         admin_perf() (Overview > 'Last 24 hours vs normal'): baseline = same 24 h window on the same weekday over up to 4 weeks (`sd`, `sdn`), Visitors prorated to the share of the day gone; hourly chart uses the same baseline; supersedes admin_perf in migrate_v38; also in rebuild_test_db.sql (PROGRESS 108)
 supabase/test_tags.sql           TEST DB ONLY: 38 scenario checks for the tags (validation, merge rules, 'x', rate limit, live view, admin_recent); prints PASS/FAIL per row
 supabase/test_invites.sql        TEST DB ONLY: scenario script for the invite rules (expected values in the labels)
 supabase/test_streak.sql          TEST DB ONLY: six fake devices with known streaks (expected values inside) to try the streak chip and milestone toasts; not in rebuild_test_db.sql
