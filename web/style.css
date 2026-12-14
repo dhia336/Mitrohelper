@@ -357,3 +357,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .tupv{display:flex;flex-direction:column;gap:.15rem;margin:.7rem 0 0;padding:.6rem .8rem;border:1.5px solid var(--ln);border-radius:var(--r1);background:var(--cd);font-size:.85rem}.tupv span{color:var(--mu)}
 /* the tour adds class .tt to the tapped element, and .tt is also the header title box (flex:1): keep the star small */
 .ti .fvl.tt{flex:none;display:inline-grid;width:2rem}.tus .qb.tt,.tus .sb.tt{flex:none;display:grid;width:auto}
+
+/* v0.80.1: the compact hero is shorter than the open menu; do not clip it, and keep it above the line bar */
+.cmp .hero{overflow:visible}
+.cmp .hero.bus .bgl{width:5rem;height:5rem}
+.cmp .hero .hmn{z-index:5}
+header{z-index:6}
