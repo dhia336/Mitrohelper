@@ -324,11 +324,36 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .ttv p.sm{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}.ttv li.sn button{font-size:.95rem}.ttv li.gp:empty{min-height:.6rem;padding:0}
 
 /* v0.76 favorites + compact hero */
-.fv{flex:none;display:grid;place-items:center;width:2.4rem;height:2.4rem;margin-inline-start:auto;border:0;background:none;color:var(--mu)}.fv svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.fv.on{color:#e8a400}.fv.on svg{fill:currentColor}
-.sl li .fv{margin-inline-start:.2rem;width:2.2rem;height:2.2rem}
-.favb{margin:0 0 1rem;padding:.8rem 1rem;border-radius:var(--r2);background:var(--cd);box-shadow:0 1px 0 #0001}.favb h3{display:flex;align-items:center;gap:.4rem;margin:0 0 .4rem;font-size:.95rem}.favb h3 svg{width:1.1rem;height:1.1rem;fill:#e8a400;stroke:#e8a400}
-.fr2{padding:.5rem 0;border-top:1px solid #0001}.fr2:first-of-type{border-top:0}.fh{display:flex;align-items:center;gap:.6rem}.fh b{font-size:1rem}.fh .fv{margin-inline-start:auto}
-.fd{display:flex;align-items:center;gap:.5rem;padding:.25rem 0;font-size:.85rem}.fd .dg{display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:.4rem;background:var(--c);color:var(--ct);font-style:normal}.fd .dg svg{width:1rem;height:1rem}.fx{margin-inline-start:auto;text-align:end;font-weight:800}.fx.none{font-weight:600;color:var(--mu)}
 .fvh{display:flex;align-items:center;gap:.4rem;margin:-.3rem .2rem .8rem;color:var(--mu);font-size:.8rem}.fvh svg{width:1rem;height:1rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
 .cmp .hero{height:7.6rem}.cmp .hero .rail{display:none}.cmp .hero .hc{bottom:.8rem}.cmp .hero .hc h2{font-size:1.1rem;margin:.2rem 0 0}
-.favb .b{width:2.2rem;height:2.2rem;min-width:0;padding:0;font-size:1.05rem;border-radius:.5rem}.fd .mu{white-space:nowrap}
+/* v0.77 one-tap report arrows in the station rows: outlined (the filled squares are sightings). Two fixed slots (an empty one at a terminus), waiting button may wrap to 2 lines to leave room for the name */
+.sl .qr{flex:none;display:inline-flex;gap:.25rem;margin-inline-start:auto}.sl .qr+.wt{margin-inline-start:0}
+.sl .qb{display:grid;place-items:center;width:2.1rem;height:2.1rem;padding:0;border-radius:.5rem;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.sl i.qb.x{visibility:hidden}
+.sl .qb .aw{width:1.15rem;height:1.15rem;stroke-width:3.2}.sl .qb:active{background:var(--c);color:var(--bt,#000)}.sl .qb:disabled{opacity:.5}
+.sl .qr~.wt .wb{max-width:6.4rem;white-space:normal;line-height:1.1;padding:.2rem .35rem;text-align:center}
+.sl li .mn{padding-inline-end:.2rem}
+@media(max-width:359px){.sl li{gap:.25rem}.sl .qb{width:1.9rem;height:1.9rem}.sl .qr{gap:.2rem}.sl .qr~.wt .wb{max-width:4.4rem;font-size:.7rem;padding:.2rem .25rem}}
+/* v0.79 sharing: share icon in the sighting row, in the line header, labelled main button, tappable station, station sheet, empty-state action */
+.vt .sb{flex:0 0 auto;margin-inline-start:auto;padding:0 .8rem;color:var(--mu)}.vt .sb svg{width:1.15rem;height:1.15rem}
+.vt.own .sb{margin-inline-start:auto}
+.ttb.shl{margin-inline-start:.4rem;padding:.3rem;width:2.2rem;justify-content:center}.ttb.shl svg{width:1.05rem;height:1.05rem}
+.hd .ttb:not(.shl){margin-inline-start:auto}
+.shr.hs.hsl{padding:0 1rem 0 .8rem}.shr.hs.hsl span{font-size:.85rem;font-weight:800}
+.sl .snm{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:inherit;color:inherit;text-align:start;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:.22em}
+.sl .snm:active{opacity:.6}
+.fst{display:inline-flex;align-items:center;gap:.4rem;margin-top:.5rem;min-height:2.4rem;padding:0 .9rem;border:1.5px dashed var(--c);border-radius:999px;background:color-mix(in srgb,var(--c) 10%,transparent);color:var(--ink);font-weight:800;font-size:.88rem}.fst svg{width:1.1rem;height:1.1rem;color:var(--c)}
+.pdc{display:flex;align-items:center;gap:.5rem;margin:.2rem 0 .7rem;padding:.5rem .8rem;border-radius:var(--r1);background:color-mix(in srgb,var(--c) 14%,transparent);border:1.5px solid var(--c);font-weight:800}.pdc .aw{width:1.2rem;height:1.2rem;stroke-width:3.2;color:var(--c)}
+.stv .top{display:flex;align-items:center;gap:.6rem}.stv .top h2{flex:1;margin:0}.stv .sln{margin:.1rem 0 .8rem}
+.sdr{padding:.7rem 0;border-top:1px solid var(--ln)}.sdr .dt{display:flex;align-items:center;gap:.6rem;font-weight:800}
+.sdr .st{margin:.5rem 0 .6rem}.sdr .tm{display:inline-flex;align-items:center;gap:.35rem;font-weight:800}
+.sqb{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:2.8rem;border:1.5px solid var(--c);border-radius:var(--r1);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink);font-weight:800;font-size:.95rem}.sqb .aw{width:1.2rem;height:1.2rem;stroke-width:3.2;color:var(--c)}.sqb:active{background:var(--c);color:var(--bt,#000)}
+@media(max-width:379px){.hd .ttb:not(.shl){padding:.3rem;width:2.2rem;justify-content:center}.hd .ttb:not(.shl) span{display:none}}
+/* v0.80 favorite LINE: star next to the line name in the card header, small star on a favorite line in the line bar and the line list; tour preview card */
+.ti .fvl{display:inline-grid;place-items:center;width:2rem;height:2rem;margin-inline-start:.15rem;padding:0;border:0;background:none;color:inherit;vertical-align:middle;opacity:.85}
+.ti .fvl svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ti .fvl.on{opacity:1}.ti .fvl.on svg{fill:currentColor}
+.lj.fl .b,.ln.fl .b{position:relative}.lj.fl .b::after,.ln.fl .b::after{content:'★';position:absolute;top:-.45rem;inset-inline-end:-.4rem;font-size:.9rem;line-height:1;color:#f5a400;text-shadow:0 0 2px #fff,0 0 2px #fff}.hd .ti{display:flex;align-items:center;flex-wrap:nowrap;white-space:nowrap}
+.tupv{display:flex;flex-direction:column;gap:.15rem;margin:.7rem 0 0;padding:.6rem .8rem;border:1.5px solid var(--ln);border-radius:var(--r1);background:var(--cd);font-size:.85rem}.tupv span{color:var(--mu)}
+/* the tour adds class .tt to the tapped element, and .tt is also the header title box (flex:1): keep the star small */
+.ti .fvl.tt{flex:none;display:inline-grid;width:2rem}.tus .qb.tt,.tus .sb.tt{flex:none;display:grid;width:auto}

@@ -9,6 +9,7 @@ wrangler.toml                    Worker config: SUPABASE_URL, ALLOWED_ORIGIN, AS
 tools/admin-setup.mjs            one-time generator of the admin secrets (password hash, TOTP secret, session secret)
 worker/index.js                  the ONE Worker: serves web/ (ASSETS) + /api/*; the only writer to Supabase; edge cache; Turnstile
 worker/admin.js                  admin backend: login (password + TOTP), session cookie, /api/admin/* routes and input validation
+worker/share.js                 v0.79 link previews: GET /p/<sightingId>, /l/<line>, /s/<station> (?l=ar|fr|en ?r=code ?v=): Open Graph page with the clock time + redirect to /?j= or /?st= (PROGRESS 110)
 worker/admin.html                admin page (one file: CSS + JS, light/dark, phone layout)
 web/index.html                   page shell, header, SVG icon sprite
 web/ar.js                        ALL Arabic texts, one entry per line, grouped, English meaning beside each (edit here; loaded before app.js) (also the first-run tour captions; the tour code is in app.js: tour() / tuScenes())
@@ -268,3 +269,15 @@ SQL `supabase/migrate_v37.sql` (run it BEFORE deploying the Worker; test databas
 
 ## v0.70: scroll stability (PROGRESS 107)
 `web/app.js`, `web/sw.js` (mh87) only. Jump-bar taps go through `jumpTo()`: the board does not re-render while that scroll runs (`jmpOn`, `tick()` waits), the goal is re-measured at the end. After every re-render `anc()`/`keepY()` keep the first visible card at the same screen position instead of the same pixel offset, so changes in cards above the viewport no longer push the page up or down. Not run in a browser yet (untested). No SQL, no Worker change.
+
+## v0.78: one-tap report arrows (PROGRESS 109)
+Each metro station row has two arrow buttons (down = toward the last station, up = toward the first) that send a sighting in one tap, using the same `/report` path as the 3-step sheet (`qr()` + `[data-qr]` handler in `web/app.js`, `.qr/.qb` in `web/style.css`). No arrow toward a terminus' own station. The 3-step sheet stays (tags, bus lines). `sw.js` is mh94. Untested on real phones.
+
+
+web/img/og.png, web/img/og/<line>.png   link-preview images 1200x630 (generic + lines 1-6, TGM)
+
+## v0.79: sharing (PROGRESS 110)
+Share icons on each sighting and line card; tap a station name = station sheet (latest per direction, one-tap report, star, share); labelled main Share button; empty direction has 'Be the first to report'. Share links `/p/<id>`, `/l/<line>`, `/s/<station>` are answered by `worker/share.js` with Open Graph tags (preview shows the clock time in Tunis time) and then redirect to the app (`/?j=<line>` or `/?st=<id>`). After deploying, test one link in the Facebook Sharing Debugger. No SQL.
+
+## v0.80: favorite lines, tour, what's new (PROGRESS 111)
+A star next to each line name marks a favorite line (`localStorage.favl`, max 6): favorites come first in the line bar, the cards and the line list of the report sheet. This replaces the v0.76 favorite stations (old `localStorage.fav` is converted once). The quick tour has 11 scenes (`tuScenes()` + `tuc` captions in app.js fr/en and ar.js, same order); 'What's new' (`nwi`) and 'How it works' (`hwi`) are arrays in the three languages; bump `NEWV` in app.js to show the yellow dot again after an announcement-worthy release. `sw.js` is mh96.

@@ -1,6 +1,6 @@
 // ONE Worker = website (web/ via the ASSETS binding) + API (/api/*). The only thing allowed to write to Supabase.
 // Plain vars live in wrangler.toml (SUPABASE_URL, ALLOWED_ORIGIN). Secrets (set once): SUPABASE_SERVICE_KEY, CRON_KEY, TURNSTILE_SECRET (optional).
-import{adminRoute}from'./admin.js';
+import{adminRoute}from'./admin.js';import{shareRoute}from'./share.js'; // v0.79 link previews (/p/, /l/, /s/)
 const int=x=>Number.isInteger(x)&&x>0&&x<1e12, TAGS=[1,2,4,5,6,8,9,10], tagsOf=x=>x==null||x===0?0:TAGS.includes(x)?x:null, // v0.67 tags bit mask: 1 crowded, 2 empty (exclusive), 4 old train, 8 new train (exclusive); absent = 0, anything else = null = refused
   devOk=d=>typeof d=='string'&&d.length>=16&&d.length<=64;
 // v0.66 invite code = 8 symbols of HMAC-SHA256(secret, device id): the device id is never in a link and cannot be recovered from the code. Secret = INVITE_SECRET (wrangler secret put INVITE_SECRET); until it is set the service key is used as the key, so nothing breaks. Alphabet has no I/O (matches the SQL regex).
@@ -12,6 +12,7 @@ export default{async fetch(req,env,ctx){
   const ah={apikey:env.SUPABASE_SERVICE_KEY,Authorization:'Bearer '+env.SUPABASE_SERVICE_KEY,'Content-Type':'application/json'};
   const asb=async(path,body)=>(await fetch(env.SUPABASE_URL+'/rest/v1/'+path,{method:'POST',headers:ah,body:JSON.stringify(body||{})})).json();
   return adminRoute(req,env,ctx,u,asb).catch(e=>{console.log('admin error',String(e));return new Response('{"r":"err"}',{status:500,headers:{'content-type':'application/json','cache-control':'no-store'}})})}
+ if((req.method=='GET'||req.method=='HEAD')&&/^\/[pls]\/[^/]+\/?$/.test(p))return shareRoute(req,env,ctx,u).catch(e=>{console.log('share error',String(e));return env.ASSETS.fetch(new Request(u.origin+'/',{method:'GET'}))}); // v0.79: share links = Open Graph preview page for crawlers + redirect for people
  if(!p.startsWith('/api/'))return env.ASSETS.fetch(req); // everything else = the website files (web/)
  const o=req.headers.get('origin')||'',al=(env.ALLOWED_ORIGIN||'*').split(',').map(s=>s.trim());
  const cors={'access-control-allow-origin':al.includes('*')?'*':al.includes(o)?o:al[0],'access-control-allow-headers':'content-type','access-control-allow-methods':'GET,POST,OPTIONS',vary:'origin'};
