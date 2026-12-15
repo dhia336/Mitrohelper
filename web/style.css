@@ -363,3 +363,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .cmp .hero.bus .bgl{width:5rem;height:5rem}
 .cmp .hero .hmn{z-index:5}
 header{z-index:6}
+
+/* v0.81 optional share link on the thanks screen: small, borderless, easy to ignore */
+.ok .shr.sl{margin:.6rem auto 0;padding:.35rem .8rem;border:0;background:none;color:var(--mu);font-weight:700;font-size:.8rem;text-decoration:underline;text-underline-offset:.2em}
